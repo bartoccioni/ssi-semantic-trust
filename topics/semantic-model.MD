@@ -17,8 +17,8 @@ The **Trusted Digital Identity Credential** has the purpose of describing the **
 
 - The **ControllerKind** of the [Cryptographic Digital Identity](digital-identities.MD#cryptographic-identity-layer) defined as follow:
    - Anonymous 
-   - Human-controlled 
-   - Machine-controlled 
+   - Human 
+   - Machine 
 - The **TrustLevel** of the **Trusted Identity Provider** itself as defined in the [Trusted Identity Layer](digital-identities.MD#trusted-identity-layer) section:
    - Scoped
    - Standard
@@ -27,14 +27,14 @@ The **Trusted Digital Identity Credential** has the purpose of describing the **
 - The **PublicKeyDigest** of the unique public key resolved using **PublicKeyId** and to be used by the holder to demonstrate Proof of Possession (see note about digest).
 
 **NOTE ABOUT DIGEST**
-All the digests used in this document are to be considered as defined in the [Subresource Integrity specification](https://www.w3.org/TR/sri/#the-integrity-attribute) and have the purpose to ensure integrity external referenced resources.
+All the digests used in this document are to be considered as defined in the [Subresource Integrity specification](https://www.w3.org/TR/sri/#the-integrity-attribute) and have the purpose of ensuring the integrity of externally referenced resources.
 
 The `TrustedDigitalIdentity` credential is defined by the following attributes:
 
 | Attribute       | Type    | Mandatory | Comment                         |
 |-----------------|-------------------|-----------|---------------------------------|
-| `controller`    | ControllerKind    | Yes       | The kind of controller of the Cryptographinc Digital Identity |
-| `level`         | TrustLevelType    | Yes       | The self-declared level of trust of the **Trusted Identity Provider** that is also the issuer of this credential |
+| `controller`    | ControllerKind    | Yes       | The kind of controller of the Cryptographic Digital Identity |
+| `level`         | TrustLevel        | Yes       | The self-declared level of trust of the **Trusted Identity Provider** that is also the issuer of this credential |
 | `publicKeyId`   | URI               | Yes       | The resolvable link to the Cryptographic Digital Identity verificationMethod to be used to uniquely identify ONE and ONLY key pair |
 | `publicKeyDigest` | String | No        | The optional digest (hash) of the above resolved public key, that is used to **Strongly Bind** it with this Credential. This property is used to enable the Proof of Possession issuing Verifiable Presentations | 
 
@@ -46,12 +46,12 @@ The `ControllerKind` type defines the list of identified controllers :
 | `Human`              |  The control is performed by a Human (requires human acknowledgement every signature) |
 | `Machine`            | The control is performed by a Machine ( process, application, service, agent, etc.)  |
 
-The `TrustLevelType` defines the list of categories of trust of the **Trusted Identity Provider** :
+The `TrustLevel` defines the list of categories of trust of the **Trusted Identity Provider** :
 
 | Value             | Description 
 |-------------------|--------------------------------------------------------------------------------|
 | `Scoped`          | Valid in a self-defined scope (e.g. data space, ecosystem, organisation, etc). |
-| `Standard`        | A **Trust Service Provider** belonging to an internationally accepted Trust Framework( CA/B Forum for SSL X509 Certificates, Etc.) 
+| `Standard`        | A **Trust Service Provider** belonging to an internationally accepted Trust Framework (e.g. CA/Browser Forum requirements for TLS X509 Certificates, etc.) 
 | `Qualified`       | A **Qualified Trust Service Provider** belonging to the eIDAS Framework |
 
 ## Trusted Identity Provider
@@ -62,8 +62,8 @@ The `TrustedIdentityProvider` credential is defined by the following attributes:
 | Attribute       | Type    | Mandatory | Comment                                             |
 |-----------------|-------------------|-----------|-----------------------------------------------------|
 | `trustedIssuer` | TrustedDigitalIdentity | Yes        | A **Strongly Bound TrustedDigitalIdentity** used to resolve the public key of the provider | 
-| `type`          | ProviderType | No        | Which type of trusted identity provider  | 
-| `kind`          | TrustedListKind | No        | Which kind of implementation of the trusted list is used to check the issued trusted identity | 
+| `providerType`  | ProviderType | Yes       | Which type of trusted identity provider  | 
+| `kind`          | TrustedListKind | Yes       | Which kind of implementation of the trusted list is used to check the issued trusted identity | 
 | `endpoint`      | URI               | No        | The address of the above trusted list | 
 
 The `ProviderType` defines the technology framework stack:
@@ -86,7 +86,7 @@ The `TrustedListKind`  defines the list of identified implementations of Trusted
 
 
 **Important Note**
-The *Generic Trusted List REST API Specification* is meant to be a simple API contract that, for a given DID can return "true" if it is still valid. This will be very useful to enable the integration of any custom trusted list not included in the defined list.
+The *Generic Trusted List REST API Specification* is meant to be a simple API contract that, for a given verification method (the `publicKeyId` of a **TrustedDigitalIdentity**) can return "true" if it is still valid. The check is done at key level and not at DID level, consistently with the **Strongly Bound** approach. This will be very useful to enable the integration of any custom trusted list not included in the defined list.
 
 # Define what you trust
 This section is about expressing and describing in an interoperable way a Scope, its Actors, its Semantic Model, and how they are correlated
@@ -99,8 +99,8 @@ The **TrustScope Credential** issued by the **Trust Scope Owner** mainly defines
 
 - The description of the **Scope** within which the semantic model, the trusted identity providers, and the semantic identity providers are to be considered valid.  
 - The **TrustedIssuers** entitled to issue **Credentials** in the above **Scope**
-- The **Vocabularies** (expressed in SHACL) that semantically define the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**.
-- The **Schemas** (expressed in JSON-LD Context) that are used to validate the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**.
+- The **Vocabularies** (expressed in RDFS/OWL) that semantically define the terms of the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**.
+- The **Schemas** (expressed as SHACL shapes) that are used to validate the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**. Note that the JSON-LD Contexts referenced by the credentials only map their terms to the IRIs defined in the Vocabularies and do not perform any validation.
 - The **Trusted Identity Providers** are used to check if a Cryptographic Digital Identity is to be considered Trusted.
 
 The `TrustScope` credential is defined by the following attributes:
@@ -109,19 +109,19 @@ The `TrustScope` credential is defined by the following attributes:
 |--------------------------|-------------------|-----------|-----------------------------------------------------|
 | `scopeDescription`       | String            | No        | A description of the scope of the Trusted Scope |
 | `trustedIssuers`         | TrustedDigitalIdentity[] | Yes | A list of **Strongly Bound TrustedDigitalIdentity** identifying the **Semantic Identity Provider** issuer(s) of the Scope |
-| `vocabularies`           | URI[]             | No        | A list of URIs pointing to the vocabularies (SHACL) semantically describing the Scope |
-| `schemas`                | URI[]             | No        | A list of URIs pointing to the schemas (JSON-LD Context) used to validate credentials in the Scope |
+| `vocabularies`           | URI[]             | No        | A list of URIs pointing to the vocabularies (RDFS/OWL) semantically describing the Scope |
+| `schemas`                | URI[]             | No        | A list of URIs pointing to the schemas (SHACL shapes) used to validate credentials in the Scope |
 | `trustedIdentityProviders` | TrustedIdentityProvider[] | Yes       | A list of **Trusted Identity Provider** considered trustworthy in the Scope used to check **Trusted Digital Identities** |
 
 ## Party Credential 
 
 The Party Credential is the basis for describing and enabling Actors as IAA Parties such as **Natural Persons**, **Services**, **Legal Persons**, etc. 
-The general-purpose Party Credential is intended to be extended into specialised Credentials (see **Party Credential Specialisations**) and designed to be trustfully "chained" so that a party receiving a  
+The general-purpose Party Credential is intended to be extended into specialised Credentials (see **Party Credential Specialisations**) and designed to be trustfully "chained" so that a party receiving a delegated Party Credential can verify the whole chain of delegation back to the original issuer (see the **VERY IMPORTANT NOTE** below).
 
 The **Party Credential** issued by one of the **Trusted Issuers** of the **Trust Scope Owner** mainly defines:
 
-- The **Strongly Bound TrustedDigitalIdentity** identifying the Holder who can do the **Proof of Possesion** of this credential
-- The **Trust Scope Credential** that defines the **Issuers**, **Schemas**, **Vocabolaries** necessary to the verification of this credential.
+- The **Strongly Bound TrustedDigitalIdentity** identifying the Holder who can do the **Proof of Possession** of this credential
+- The **Trust Scope Credential** that defines the **Issuers**, **Schemas**, **Vocabularies** necessary to the verification of this credential.
 - The **Policies** (expressed in ODRL) that define the conditions under which this credential is to be considered "active".
 - The **Identity Role, Attributes and Permissions** defined in the **Scope** and assigned to the Party.
 - The **Delegatable** flag that establishes if the credential can be delegated in a chain of delegation.
@@ -132,16 +132,16 @@ The `PartyCredential` is defined by the following attributes:
 
 | Attribute               | Type   | Mandatory | Comment                                           |
 |-------------------------|------------------|-----------|---------------------------------------------------|
-| `holder`                | TrustedDigitalIdentity | Yes | A resolavable link to a **Strongly Bound TrustedDigitalIdentity** identifying the Holder who can do the **Proof of Possesion** of this credential |
-| `trustScope`            | TrustScopeCredential  | No | A resolvable link to a **TrustScopeCredential** used to validate this credential (issuers, attributes, roles) in the **Scope** | 
+| `holder`                | TrustedDigitalIdentity | Yes | A resolvable link to a **Strongly Bound TrustedDigitalIdentity** identifying the Holder who can do the **Proof of Possession** of this credential |
+| `trustScope`            | TrustScopeCredential  | No | A resolvable link to a **TrustScopeCredential** used to validate this credential (issuers, attributes, roles, permissions) in the **Scope** | 
 | `hasPolicy`             | policy[] in ODRL | No | A list of `policy` expressed using ODRL to be used to verify if the credential is to be considered "active" in the **Scope** |
 | `identityAttributes`    | Attribute[]         | No | A list of Identity Attributes (defined in the scope schema/vocabulary), to be used in an Attribute-Based Access Control (ABAC) context | 
 | `identityRoles`         | Role[]         | No | A list of Identity Roles (defined in the scope schema/vocabulary), to be used in a Role-Based Access Control (RBAC) context | 
 | `identityPermissions`   | Permission[]         | No | A list of Identity Permissions (defined in the scope schema/vocabulary), to be used in a Permission-Based Access Control context | 
-| `delegatable`           | Boolena  | No | A flag that establishes if the credential can be used as `parentPartyCredential` of a child party credential | 
+| `delegatable`           | Boolean  | No | A flag that establishes if the credential can be used as `parentPartyCredential` of a child party credential | 
 | `parentPartyCredential` | PartyCredential  | No | A resolvable link to the parent **PartyCredential** where the **holder** MUST be equal to the **issuer** of this credential (same public key and digest) | 
-| `parentPartyCredentialDigest` | String  | No | The digest (hash) of the `parentPartyCredential` resolved credential used to ensure the integrity of the chain | 
-| `credentialStatus` | Status | No | Optional and must not be used for non-revocable assertions, see [VC Data Model v 2.0 - Status](https://www.w3.org/TR/vc-data-model-2.0/#status) |
+| `parentPartyCredentialDigest` | String  | No | The digest (hash) of the `parentPartyCredential` resolved credential used to ensure the integrity of the chain. Mandatory when `parentPartyCredential` is present | 
+| `credentialStatus` | Status | No | Optional, used to enable the revocation/suspension of the credential, see [VC Data Model v 2.0 - Status](https://www.w3.org/TR/vc-data-model-2.0/#status) |
 
 The `Attribute`, `Role` and the `Permission` types of the **Scope** are defined in the **TrustScopeCredential** schema/vocabularies together with the Trusted Issuers. They can vary from a simple value/description type to a complex domain specific object.
 
@@ -150,12 +150,12 @@ Here is an example of a value/description type of Role:
 | Value         | Description 
 |---------------|--------------------------------------|
 | `User`        | Generic User |
-| `Admin`       | Admnistrator |
+| `Admin`       | Administrator |
 | `Manager`     | Manager |
 | `HR-Manager`  | Human Resource manager |
 
 **VERY IMPORTANT NOTE**
-To enable the delegation (Power Of Attorney-like ) using the **PartyCredential**, the `parentPartyCredential` property must refer to a credential that is a superset of the `identityAttributes`, `identityRoles` and `identityPermissions` properties with no exception and the **TrustedDigitalIdentity** identified by the **parentPartyCredential.holder** property MUST match the **issuer** of this credential to prove that the delegation is valid.
+To enable the delegation (Power Of Attorney-like ) using the **PartyCredential**, the `parentPartyCredential` property must refer to a credential that has `delegatable` set to `true`, that is a superset of the `identityAttributes`, `identityRoles` and `identityPermissions` properties with no exception and the **TrustedDigitalIdentity** identified by the **parentPartyCredential.holder** property MUST match the **issuer** of this credential to prove that the delegation is valid.
 
 
 # Extend your trust
@@ -167,16 +167,16 @@ The **Trust Relation** entity is both simple and powerful; it represents and def
 
 The **TrustRelation Credential** issued by the **Trust Scope Owner** mainly defines:
 
-- The **Trustor Scope** that defines the **Issuers**, **Schemas**, **Vocabolaries** necessary to the verification of this relation.
-- The **Trusted Scope** that defines the **Issuers**, **Schemas**, **Vocabolaries** necessary to the verification of this relation.
+- The **Trustor Scope** that defines the **Issuers**, **Schemas**, **Vocabularies** necessary to the verification of this relation.
+- The **Trusted Scope** that defines the **Issuers**, **Schemas**, **Vocabularies** necessary to the verification of this relation.
 - The **Policies** (expressed in ODRL) that define the conditions under which this relation is to be considered "active" and "valid".
-- The **Identity Role and Attributes Mappings** that are used to perform the trusted translation (from the trusted to the trustor).
+- The **Identity Roles, Attributes and Permissions Mappings** that are used to perform the trusted translation (from the trusted to the trustor).
 
 The `TrustRelationCredential` is defined by the following attributes:
 
 | Attribute               | Type   | Mandatory | Comment                                           |
 |-------------------------|------------------|-----------|---------------------------------------------------|
-| `trustorScope`          | TrustScopeCredential  | Yes | A resolvable link to a **TrustScopeCredential** that extends is **trust** | 
+| `trustorScope`          | TrustScopeCredential  | Yes | A resolvable link to a **TrustScopeCredential** that extends its **trust** | 
 | `trustedScope`          | TrustScopeCredential  | Yes | A resolvable link to a **TrustScopeCredential** to **trust**  | 
 | `hasPolicy`             | policy[] in ODRL | No | A list of `policy` expressed using ODRL to be used to verify if the relation is to be considered "active" and "valid" |
 | `mappings`              | TrustMapping[]   | No | A list of TrustMapping, to be used for translation | 
@@ -192,15 +192,15 @@ The `TrustMapping` defines how the translation between **Scope Specific Credenti
 
 ### Federation using Trust Scope Credentials
 
-Both **TrustScope** and **TrustMapping** credentials are designed with interoperability in mind and easily enables implementation of selective, multidirectional and monodirectional trust, and a federation between two or more trusted scopes is the perfect use case. Below are some examples:
+Both **TrustScope** and **TrustRelation** credentials are designed with interoperability in mind and easily enables implementation of selective, multidirectional and monodirectional trust, and a federation between two or more trusted scopes is the perfect use case. Below are some examples:
 
 #### Monodirectional selective federation between two Data space scopes 
 
-Data space A can enable federation with Data space B by simply trusting the **trusted issuers** of the **Ecosystem TrustScope** issued by Ecosystem B and selecting which subset of its **Domain Specific Credentials** to trust and mapping them in its own **Domain Specific Credentials** by issuing a **TrustMapping** credential.
+Data space A can enable federation with Data space B by issuing a **TrustRelation** credential whose `trustedScope` is the **TrustScope** issued by Data space B, selecting which subset of B's **Domain Specific Credentials** to trust and mapping them into its own **Domain Specific Credentials** through the `mappings` (**TrustMapping**) property.
 
 #### Bidirectional full federation between 2 Trust Scopes 
 
-Ecosystem A enables federation with Ecosystem B by fully trusting the **Ecosystem TrustScope** issued by Ecosystem B as described above, and vice versa.
+Ecosystem A enables federation with Ecosystem B by issuing a **TrustRelation** credential towards the **Ecosystem TrustScope** of Ecosystem B that maps all of its **Domain Specific Credentials**, and Ecosystem B does the same towards Ecosystem A.
 
 #### Federation managed by an operator that selectively trusts multiple Ecosystems
 
@@ -212,7 +212,7 @@ This section is dedicated to including the human assertions in the trusted inter
 ## Assertion
 
 The assertion entity is designed to represent different types of **will** of an **actor** (or party), the will to sign a contract, the will to provide consent towards a certain action or purpose, the will to accept an agreement, the will to provide permission for a certain action and so on. The only condition needed to make assertions viable is that their reference must be another verifiable credential; for example, a Signature assertion must refer to a Contract in the form of a VC.
-Assertions must not use a publicly resolvable [identifier](https://www.w3.org/TR/vc-data-model-2.0/#identifiers) and can be **Revocable** or **Irrevocable**, and this can be achieved simply by using the [`credentialStatus`](https://www.w3.org/TR/vc-data-model-2.0/#status) in conjunction with the [BitstringCredentialStatusList](https://www.w3.org/TR/vc-bitstring-status-list/)
+The Assertion credential itself must not use a publicly resolvable [identifier](https://www.w3.org/TR/vc-data-model-2.0/#identifiers) (its `id` can be omitted or be a non-resolvable URN such as `urn:uuid:...`), while its target (`credentialSubject.id`) must be resolvable by the verifiers. Assertions can be **Revocable** or **Irrevocable**, and this can be achieved simply by using (or omitting) the [`credentialStatus`](https://www.w3.org/TR/vc-data-model-2.0/#status) in conjunction with the [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/)
 
 The **Assertion Credential** issued by any **Actor** as trustworthy affirmation of **will** on **something** mainly defines:
 
@@ -223,15 +223,15 @@ The **Assertion Credential** issued by any **Actor** as trustworthy affirmation 
 - The **DigestSRI** that is used to check that the target is not tampered/modified.
 - The **Credential Status** as defined in the [`credentialStatus` property of Verifiable Credential Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/#status) for revocable/suspendable assertions.
 
-The `Assertion` credential is defined by the following attributes:
+The `Assertion` credential is defined by the following attributes (those prefixed with `credentialSubject.` are claims of the credential subject, the others are top-level Verifiable Credential properties):
 
 | Attribute   | Type | Mandatory | Comment                             |
 |-------------|------|-----------|-------------------------------------|
-| `humanIdentity` | TrustedDigitalIdentity | Yes        | A **Strongly Bound TrustedDigitalIdentity** used to resolve the public key of the issuer, used to check that **`controller` = ControllerKind.Human** | 
-| `type`      | AssertionType | Yes | Indicating the *type* of the Assertion to be expressed |
+| `credentialSubject.humanIdentity` | TrustedDigitalIdentity | Yes        | A **Strongly Bound TrustedDigitalIdentity** used to resolve the public key of the issuer, used to check that **`controller` = ControllerKind.Human** | 
+| `credentialSubject.assertionType` | AssertionType | Yes | Indicating the *type* of the Assertion to be expressed |
 | `validFrom` | Validity    | Yes | See `validFrom` as defined in the [VC Data Model v 2.0 - Validity](https://www.w3.org/TR/vc-data-model-2.0/#validity-period) |
-| `id`        | URI    | Yes | A resolvable single identifier as defined in the [VC Data Model v 2.0 - Identifiers](https://www.w3.org/TR/vc-data-model-2.0/#identifiers) identifying the target of the Assertion |
-| `digestSRI` | String | Yes | Integrity of related Resources as defined in [VC Data Model v2.0 - Integrity of related resources](https://www.w3.org/TR/vc-data-model-2.0/#integrity-of-related-resources) to ensure that the referenced target is not changed/modified/tampered (still identical in time) | 
+| `credentialSubject.id` | URI    | Yes | A resolvable single identifier as defined in the [VC Data Model v 2.0 - Identifiers](https://www.w3.org/TR/vc-data-model-2.0/#identifiers) identifying the target of the Assertion |
+| `credentialSubject.digestSRI` | String | Yes | Integrity of related Resources as defined in [VC Data Model v2.0 - Integrity of related resources](https://www.w3.org/TR/vc-data-model-2.0/#integrity-of-related-resources) to ensure that the referenced target is not changed/modified/tampered (still identical in time) | 
 | `credentialStatus` | Status    | No | Optional and must not be used for non-revocable assertions, see [VC Data Model v 2.0 - Status](https://www.w3.org/TR/vc-data-model-2.0/#status) |
 
 The `AssertionType` defines the type of **will** expressed by the **Actor** (the issuer) :
@@ -246,7 +246,7 @@ The `AssertionType` defines the type of **will** expressed by the **Actor** (the
 
 ### Multiple Signatures of a Contract using AssertionCredential
 
-Using the **AssertionCredential** to add multiple signatures to a verifiable credential that represents a contract is quite simple and consists only of requesting all the signer actors (human identities) to issue an unrevocable AssertionCredential of type `Signature` that targets the contract verifiable credential.
+Using the **AssertionCredential** to add multiple signatures to a verifiable credential that represents a contract is quite simple and consists only of requesting all the signer actors (human identities) to issue an irrevocable AssertionCredential with `assertionType` `Signature` that targets the contract verifiable credential.
 
 **IMPORTANT NOTE**
 Assertions are fully **Machine Readable** and can easily be checked and verified by machines/services

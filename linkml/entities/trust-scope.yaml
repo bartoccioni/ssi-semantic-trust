@@ -3,10 +3,10 @@ name: trust-scope
 prefixes:
   linkml: https://w3id.org/linkml/
   odrl: https://www.w3.org/ns/odrl/2/
-  st: https://w3id.org/sem-trust/v1
+  st: https://w3id.org/sem-trust/v1/
 imports:
   - linkml:types
-#  - digital-identity
+  - digital-identity
   - identity-provider
 default_prefix: st
 default_range: string
@@ -33,14 +33,14 @@ slots:
     description: A list of Strongly Bound TrustedDigitalIdentity identifying the Semantic Identity Provider issuer(s) of the Scope
     required: true
     multivalued: true
-    range: string
+    range: TrustedDigitalIdentity
   vocabularies:
-    description: A list of URIs pointing to the vocabularies (SHACL) semantically describing the Scope
+    description: A list of URIs pointing to the vocabularies (RDFS/OWL) semantically describing the Scope
     required: false
     multivalued: true
     range: uri
   schemas:
-    description: A list of URIs pointing to the schemas (JSON-LD Context) used to validate credentials in the Scope
+    description: A list of URIs pointing to the schemas (SHACL shapes) used to validate credentials in the Scope
     required: false
     multivalued: true
     range: uri
@@ -48,4 +48,4 @@ slots:
     description: A list of Trusted Identity Provider considered trustworthy in the Scope used to check Trusted Digital Identities
     required: true
     multivalued: true
-    range: TrustIdentityProvider
+    range: TrustedIdentityProvider

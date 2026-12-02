@@ -1,0 +1,17 @@
+id: https://w3id.org/sem-trust/v1/policy
+name: policy
+prefixes:
+  linkml: https://w3id.org/linkml/
+  odrl: https://www.w3.org/ns/odrl/2/
+  st: https://w3id.org/sem-trust/v1/
+imports:
+  - linkml:types
+default_prefix: st
+default_range: string
+
+slots:
+  hasPolicy:
+    description: A list of policy expressed using ODRL to be used to verify if this credential is to be considered "active" and "valid"
+    multivalued: true
+    range: string
+    slot_uri: odrl:hasPolicy

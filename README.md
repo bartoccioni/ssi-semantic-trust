@@ -10,7 +10,7 @@ The `List` is like a summary that contains all the above-mentioned topics and ca
   - [Trusted Identity Layer](./topics/digital-identities.MD#trusted-identity-layer)
   - [Semantic Identity Layer](./topics/digital-identities.MD#semantic-identity-layer)
   - [The Scope - all layers together](./topics/digital-identities.MD#the-scope---all-layers-together)
-- [Semantic Model of IAA (Identity, Authentication, and Authorisation)](./topics/semantic-model.MD)
+- [Semantic Model of IAA (Identification, Authentication, Authorisation)](./topics/semantic-model.MD)
   - [Know who you trust](./topics/semantic-model.MD#know-who-you-trust)
     - Trusted Digital Identity
     - Trusted Identity Provider
@@ -33,7 +33,7 @@ The `List` is like a summary that contains all the above-mentioned topics and ca
     - [PartyCredential specialisations](./topics/ssi-trust-architecture.MD#partycredential-specialisations)
     - [Assertions specialisations](./topics/ssi-trust-architecture.MD#assertions-specialisations)
   - [**How**](./topics/ssi-trust-architecture.MD#how) is done ([**Who**](./topics/ssi-trust-architecture.MD#who) does [**What**](./topics/ssi-trust-architecture.MD#what))
-    - [**Rules and Contraints**](./topics/ssi-trust-architecture.MD#rules-and-constraints)
+    - [**Rules and Constraints**](./topics/ssi-trust-architecture.MD#rules-and-constraints)
 - [Semantic Model in action](./topics/semantic-model-in-action.MD) [WIP]
   - Trust across Anonymous Cryptographic Identities (e.g. AI Agents, Applications, Services)
   - Delegation chain, how to act "on behalf of"

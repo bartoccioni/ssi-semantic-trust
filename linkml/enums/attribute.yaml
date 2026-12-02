@@ -3,6 +3,7 @@ name: attribute
 
 enums:
   Attribute:
+    description: Example Attribute vocabulary (Simpl-Open data space scope). Actual values are defined by each Trust Scope in its vocabularies.
     permissible_values:
       ACCESS_LEVEL_BASIC:
         description: Basic Access Level attribute

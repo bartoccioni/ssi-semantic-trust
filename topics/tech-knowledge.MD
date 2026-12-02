@@ -16,5 +16,9 @@ Shapes express constraints on property paths, cardinalities, datatype restrictio
 
 - [Securing Verifiable Credentials using JOSE and COSE](https://www.w3.org/TR/vc-jose-cose/) defines how to secure credentials and presentations conforming VC data model with JSON Object Signing and Encryption (JOSE), Selective Disclosure for JWTs, and CBOR Object Signing and Encryption (COSE) [RFC9052]. This enables the VC data model to be implemented with standards for signing and encryption that are widely adopted.
 
+- [ODRL Information Model 2.2 (Open Digital Rights Language)](https://www.w3.org/TR/odrl-model/) is a W3C policy expression language used to represent permissions, prohibitions, obligations and the constraints under which they apply.
+
+- [Subresource Integrity (SRI)](https://www.w3.org/TR/sri/) defines how to express a cryptographic digest of a resource (e.g. `sha384-...`) so that a consumer can verify that the fetched resource has not been modified.
+
 - [W3C VC-Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) defines a privacy-preserving, space-efficient mechanism to encode the revocation or suspension status of many Verifiable Credentials in a single bitstring.
 

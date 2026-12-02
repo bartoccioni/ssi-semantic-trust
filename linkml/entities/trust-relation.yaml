@@ -1,15 +1,13 @@
-id: https://w3id.org/sem-trust/v1#trust-relation
+id: https://w3id.org/sem-trust/v1/trust-relation
 name: trust-relation
 prefixes:
   linkml: https://w3id.org/linkml/
   odrl: https://www.w3.org/ns/odrl/2/
-  st: https://w3id.org/sem-trust/v1
+  st: https://w3id.org/sem-trust/v1/
 imports:
   - linkml:types
   - trust-scope
-  - attribute
-  - role
-  - permission
+  - ../slots/policy
 default_prefix: st
 default_range: string
 
@@ -21,46 +19,40 @@ classes:
       - trustorScope
       - trustedScope
       - hasPolicy
-      - mapping
+      - mappings
 
   TrustMapping:
     description: The class defining how the translation between Scopes is to be performed
     slots:
       - trusted
-      - trustor
+      - translated
 
 slots:
   trustorScope:
-    description: The trustor scope that extend its trust 
-    required: false
+    description: The trustor scope that extends its trust 
+    required: true
     multivalued: false
     range: TrustScope
   trustedScope:
     description: The trusted scope to trust
-    required: false
+    required: true
     multivalued: false
     range: TrustScope
-  mapping:
+  mappings:
     description: A list of TrustMapping, to be used for translation
     required: false
     multivalued: true
     range: TrustMapping
   trusted:
-    description: A Type or one of its Claim defined in the schema/vocabulary of the Trusted scope  
-    required: false
+    description: A Credential Type or one of its Claims defined in the schema/vocabulary of the Trusted scope
+    required: true
     multivalued: false
-    any_of:
-    - range: Attribute
-    - range: Role
-    - range: Permission
-  trustor:
-    description: A Type or one of its Claim defined in the schema/vocabulary of the Trustor scope
-    required: false
+    range: uriorcurie
+  translated:
+    description: A Credential Type or one of its Claims defined in the schema/vocabulary of the Trustor scope
+    required: true
     multivalued: false
-    any_of:
-    - range: Attribute
-    - range: Role
-    - range: Permission
+    range: uriorcurie
 
 
 

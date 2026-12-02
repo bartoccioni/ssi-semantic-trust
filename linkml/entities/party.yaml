@@ -3,14 +3,12 @@ name: party
 prefixes:
   linkml: https://w3id.org/linkml/
   odrl: https://www.w3.org/ns/odrl/2/
-  st: https://w3id.org/sem-trust/v1
+  st: https://w3id.org/sem-trust/v1/
 imports:
   - linkml:types
   - digital-identity
   - trust-scope
-  - attribute
-  - role
-  - permission
+  - ../slots/policy
 default_prefix: st
 default_range: string
 
@@ -24,8 +22,19 @@ classes:
       - identityAttributes
       - identityRoles
       - identityPermissions
+      - delegatable
       - parentPartyCredential
       - parentPartyCredentialDigest
+    rules:
+      - preconditions:
+          slot_conditions:
+            parentPartyCredential:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            parentPartyCredentialDigest:
+              required: true
+        description: The parent digest is mandatory when a parent credential is referenced
 
 slots:
   holder:
@@ -38,32 +47,32 @@ slots:
     required: false
     multivalued: false
     range: TrustScope
-  hasPolicy:
-    description: A list of policy expressed using ODRL to be used to verify if this credential is to be considered "active" and "valid"
-    name: hasPolicy
-    range: string
-    slot_uri: odrl:hasPolicy
   identityAttributes:
-    description: A list of Identity Attributes to be used in a ABAC context
+    description: A list of Identity Attributes to be used in an ABAC context. Values are defined in the scope vocabularies (see TrustScope.vocabularies); the Attribute, Role and Permission enums are only an example vocabulary
     required: false
     multivalued: true
-    range: Attribute 
+    range: string
   identityRoles:
-    description: A list of Identity Roles to be used in a RBAC context
+    description: A list of Identity Roles to be used in a RBAC context. Values are defined in the scope vocabularies (see TrustScope.vocabularies); the Attribute, Role and Permission enums are only an example vocabulary
     required: false
     multivalued: true
-    range: Role
+    range: string
   identityPermissions:
-    description: A list of Identity Permissions to be used in a Access Control context
+    description: A list of Identity Permissions to be used in a Permission-Based Access Control context. Values are defined in the scope vocabularies (see TrustScope.vocabularies); the Attribute, Role and Permission enums are only an example vocabulary
     required: false
     multivalued: true
-    range: Permission 
+    range: string
+  delegatable:
+    description: A flag that establishes if the credential can be used as parentPartyCredential of a child Party credential
+    required: false
+    multivalued: false
+    range: boolean
   parentPartyCredential:
     description: Used to create a delegation chain and contains a resolvable link to the parent Party Credential where the holder MUST be equal to the signer(issuer verificationMethod) of this credential
     required: false
     range: Party
   parentPartyCredentialDigest:
-    description: The digest (hash) of the public key identified by the Digital Identity id attribute 
-    required: true
+    description: The digest (hash) of the resolved parentPartyCredential, used to ensure the integrity of the delegation chain. Mandatory when parentPartyCredential is present
+    required: false
     multivalued: false
     range: string

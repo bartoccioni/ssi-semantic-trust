@@ -13,7 +13,7 @@ Here are the three layers:
 
 ## Cryptographic Identity Layer
 
-This layer is always present and topmost, representing the foundation for all the other layers, and provides information regarding the keypair and its controller of the *private key* and how control is performed:
+This layer is always present and is the base layer, representing the foundation for all the other layers, and provides information regarding the keypair and its controller of the *private key* and how control is performed:
 - **Anonymous** - no way to identify whether a human or a machine is the controller
 - **Human controlled** - the controller is a human and the private key is **Hardware Protected** on a human-controlled device (or on a remote device + multifactor auth device)
 - **Machine controlled** - the controller is a machine/service/device and has **Direct Access**  to the private key (that can be copied/stolen).
@@ -24,14 +24,14 @@ Surely, further combinations of controller/access are possible, but they do not 
 
 This layer is present when a **Trusted Identity Provider** (also referred to as **Trust Service Provider - TSP**) is needed to ensure that, for a certain scope, a Cryptographic Digital Identity is controlled by a **known trusted party**. The several types of trusted identity providers that can be selected depending on the scope and the needed level of trust are grouped into two main categories:
 
-- **Self-Sovereign Identity-based** (or SSI-based) that relies on a *distributed ledger* (DLT) and *decentralized identifiers* (DID) to ensure trust across all parties of a scope under control of the provider itself in a privacy-preserving way.
-  - **Standard** - This kind of provider trusts the "full" DID and its controller. NOTE that the list of cryptographic identities contained in the DID is up to the DID Controller, and for that reason, the provider cannot trust a specific cryptographic identity.
+- **Self-Sovereign Identity-based** (or SSI-based) that relies on *decentralized identifiers* (DID), optionally anchored on a *distributed ledger* (DLT), to ensure trust across all parties of a scope under control of the provider itself in a privacy-preserving way.
+  - **DID Bound** - This kind of provider trusts the "full" DID and its controller. NOTE that the list of cryptographic identities contained in the DID is up to the DID Controller, and for that reason, the provider cannot trust a specific cryptographic identity.
   - **Strongly Bound** - This kind of provider trusts ONLY a specific cryptographic identity (its public key) contained in the DID document.
 - **Public Key Infrastructure-based** (or PKI-based) that relies on a standard PKI stack with a Certificate Authority (CA) that issues and revokes **X509 certificates** that are always bound to the public key of a cryptographic identity, and that contain additional information of the trusted party.
 
 For both categories, there are three levels of trust
 - **Scoped** - This kind of provider is self-operated by the subject who wants to provide trust in a certain scope (e.g. a data space governance authority, an ecosystem operator, an organisation, etc).
-- **Standard** This kind of provider is part of an existing trusted PKI valid across a state or worldwide(like CA/B Forum for SSL X509 Certificates).
+- **Standard** This kind of provider is part of an existing trusted PKI valid across a state or worldwide (e.g. the publicly trusted CAs that follow the CA/Browser Forum requirements for TLS X509 Certificates).
 - **Qualified (Europe Only)** same as previous, but in this case, the provider is part of the European eIDAS framework and is a **Qualified Trust Service Provider** and is also used to perform Qualified Electronic Signatures.
 
 Note: The two kinds of providers can be combined using an X509 certificate as one of the public keys of a DID Document, so that the best of both worlds work together
@@ -41,7 +41,7 @@ Here is a list showing the result of the most commonly used combinations of the 
 
 | Combination | Description |
 | --- | ----------- |
-| Scoped Anonymous | Keypair bound to scope-issued credential (VC, X509) and no about keypair control |
+| Scoped Anonymous | Keypair bound to scope-issued credential (VC, X509) and no information about keypair control |
 | Scoped Machine | Keypair bound to scope-issued credential (VC, X509) and direct access control by machine or process  |
 | Scoped Human | Keypair bound to scope-issued credential (VC, X509) and managed by a device wallet controlled by a human (multi-factor authenticated) |
 | Trusted Machine | Keypair bound (associated) to a credential (VC, X509) issued by a Trust Service Provider (TSP) and fully controlled by a machine or process |
@@ -52,7 +52,7 @@ Here is a list showing the result of the most commonly used combinations of the 
 
 ## Semantic Identity Layer
 
-This layer is where everything is put together, and the **Scope Owner** trusts one or more **Trusted Identity Provider**, defines the **Semantic Model**, entitles one or more **Semantic Identity Provider** to onboards **Trusted Digital Identities** by enriching them with semantic information, and making them become **Semantic Digital Identities** that can operate as part of the scope.
+This layer is where everything is put together, and the **Scope Owner** trusts one or more **Trusted Identity Provider**, defines the **Semantic Model**, entitles one or more **Semantic Identity Provider** to onboard **Trusted Digital Identities** by enriching them with semantic information, and making them become **Semantic Digital Identities** that can operate as part of the scope.
 
 The two most used forms of information enrichment are:
 - Using Attributes in conjunction with PKI-based trusted identities
@@ -106,12 +106,12 @@ This scope is defined by a data space Governance Authority that wants to define 
 | Technical Info | PKI-Based + Security Attributes Provider |
 
 #### EDC Dataspace
-This scope is defined by a data space Governance Authority that wants to define and "run" a data space using the EDC (Eclispe Data space Component) platform
+This scope is defined by a data space Governance Authority that wants to define and "run" a data space using the EDC (Eclipse Dataspace Components) platform
 
 | Scope element        | Description |
 | --- | ----------- |
 | Scope owner | The data space governance authority |
-| Trusted ID Provider | The data space governance authority itself for both Humans (VC) and Machines (x509) |
+| Trusted ID Provider | No central provider: participants self-manage their DIDs (typically `did:web`) and trust is established through Membership VCs issued by the data space governance authority (Decentralized Claims Protocol). Human identities are not in the scope of EDC |
 | Semantic Model | Identity information, Roles, Rights, Permissions (defined using Verifiable Credentials) |
 | Semantic ID Issuers | The trusted digital identities controlled by the data space governance authority that are entitled to issue VC containing semantic information  |
 | Technical Info | SSI-Based + Bitstring Status List |

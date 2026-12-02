@@ -3,6 +3,7 @@ name: permission
 
 enums:
   Permission:
+    description: Example Permission vocabulary (Simpl-Open data space scope). Actual values are defined by each Trust Scope in its vocabularies.
     permissible_values:
       DATA_PROVIDER_PUBLISHER:
         description: Permission needed for publishing Data Catalogue

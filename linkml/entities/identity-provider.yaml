@@ -2,33 +2,31 @@ id: https://w3id.org/sem-trust/v1/identity-provider
 name: identity-provider
 prefixes:
   linkml: https://w3id.org/linkml/
-  st: https://w3id.org/sem-trust/v1
+  st: https://w3id.org/sem-trust/v1/
 imports:
   - linkml:types
-#  - digital-identity
+  - digital-identity
 default_prefix: st
 default_range: string
 
 classes:
 
-  TrustIdentityProvider:
-    description: A special Trusted Digital Identity that has the responsability to ensure the trustwortyness of a party issuing/revoking them TrustedDigitalIdentity credentials.
+  TrustedIdentityProvider:
+    description: A special Trusted Digital Identity that has the responsibility to ensure the trustworthiness of a party issuing/revoking them TrustedDigitalIdentity credentials.
     slots: 
       - trustedIssuer
-      - type
+      - providerType
       - kind
       - endpoint
 
 slots:
   # slots for Digital Identities
   trustedIssuer: 
-    identifier: true
     description: A Strongly Bound TrustedDigitalIdentity used to resolve the public key of the provider
     required: true
     multivalued: false
-    # range: TrustedDigitalIdentity
-    range: string
-  type:
+    range: TrustedDigitalIdentity
+  providerType:
     description: The type of the Identity Provider
     required: true
     multivalued: false

@@ -2,7 +2,7 @@ id: https://w3id.org/sem-trust/v1/digital-identity
 name: digital-identity
 prefixes:
   linkml: https://w3id.org/linkml/
-  st: https://w3id.org/sem-trust/v1
+  st: https://w3id.org/sem-trust/v1/
 imports:
   - linkml:types
 default_prefix: st
@@ -11,7 +11,7 @@ default_range: string
 classes:
 
   TrustedDigitalIdentity:
-    description: A Cryptographic Digital Identity that is identified by ONE and only ONE keypair and whose trustwortyness is guaranteed by a Trust Identity Provider.
+    description: A Cryptographic Digital Identity that is identified by ONE and only ONE keypair and whose trustworthiness is guaranteed by a Trusted Identity Provider.
     slots: 
       - publicKeyId
       - controller
@@ -27,8 +27,8 @@ slots:
     multivalued: false
     range: uri
   publicKeyDigest:
-    description: The digest (hash) of the public key identified by the Digital Identity id attribute 
-    required: true
+    description: The optional digest (hash) of the public key resolved using publicKeyId, used to Strongly Bind it with this credential and to enable the Proof of Possession
+    required: false
     multivalued: false
     range: string
   controller:
@@ -37,25 +37,25 @@ slots:
     multivalued: false
     range: ControllerKind
   level:
-    description: The trust level of the Trusted Identity Provider
-    required: false
+    description: The self-declared trust level of the Trusted Identity Provider that is also the issuer of this credential
+    required: true
     multivalued: false
-    range: ControllerKind
+    range: TrustLevel
 
 enums:
   ControllerKind:
     permissible_values:
       Anonymous:
         description: Keypair self issued and no info on controller 
-      MachineControlled:
+      Machine:
         description: Keypair self issued and controlled by machine or process
-      HumanControlled:
+      Human:
         description: Keypair managed by a device wallet controlled by a human (multi-factor authenticated)
   TrustLevel:
     permissible_values:
       Scoped:
         description: The Trusted Identity Provider is self-defined in the scope (e.g. data space, ecosystem, organisation, etc)
       Standard:
-        description: The Trusted Identity Provider is a Trust Service Provider belonging to an internationally accepted Trust Framework( CA/B Forum for SSL X509 Certificates, Etc.)
+        description: The Trusted Identity Provider is a Trust Service Provider belonging to an internationally accepted Trust Framework (e.g. CA/Browser Forum requirements for TLS X509 Certificates, etc.)
       Qualified:
-        description: The Trusted Identity Provider is a Qualified Trust Service Provider belonging to the eIDAS Framework (both X.509 certificats and EUDIW Wallet)
+        description: The Trusted Identity Provider is a Qualified Trust Service Provider belonging to the eIDAS Framework (both X.509 certificates and EUDIW Wallet)
