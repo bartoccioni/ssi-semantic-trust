@@ -79,7 +79,7 @@ The `TrustedListKind`  defines the list of identified implementations of Trusted
 | Value                | Description 
 |----------------------|--------------------------------------------------------------------------------|
 | `API`                | Generic Trusted List REST API Specification |
-| `OCSP` | Online Certificate Status Protocol (OCSP) on Trust Service Provider (TSP) or Qualified TSP in case of eIDAS framework  |
+| `OCSP-Based` | Based upon the Online Certificate Status Protocol (OCSP) on Trust Service Provider (TSP) or Qualified TSP in case of eIDAS framework  |
 | `TRAIN` | Trusted list of trust anchors using DNS(SEC) |
 | `EBSI` | European Blockchain Services Infrastructure (EBSI) |
 | `OTHER` | other possible implementations |

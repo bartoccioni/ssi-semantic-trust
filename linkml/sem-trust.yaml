@@ -12,6 +12,7 @@ imports:
   - entities/trust-scope
   - entities/party
   - entities/trust-relation
+  - entities/assertion
   - enums/attribute
   - enums/role
   - enums/permission

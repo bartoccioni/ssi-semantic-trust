@@ -1,0 +1,74 @@
+id: https://w3id.org/sem-trust/v1/assertion
+name: assertion
+description: >-
+  Assertion entity, used to express the trustworthy "will" of a human actor (signature, consent,
+  permission, acceptance, acknowledgement) on a target resource. The slots below are the claims of the
+  credentialSubject; the Verifiable Credential envelope properties (issuer, validFrom, credentialStatus)
+  are defined by the VC Data Model v2.0.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  cred: https://www.w3.org/2018/credentials#
+  st: https://w3id.org/sem-trust/v1/
+imports:
+  - linkml:types
+  - digital-identity
+default_prefix: st
+default_range: string
+
+classes:
+
+  Assertion:
+    description: >-
+      The trustworthy affirmation of will of an Actor on a target resource. The Assertion credential itself
+      must not use a publicly resolvable identifier, while its target (id) must be resolvable by the verifiers.
+      It is Revocable when a credentialStatus (Bitstring Status List) is present, Irrevocable otherwise.
+    slots:
+      - humanIdentity
+      - assertionType
+      - id
+      - digestSRI
+
+slots:
+  humanIdentity:
+    description: >-
+      A Strongly Bound TrustedDigitalIdentity used to resolve the public key of the issuer. Its controller
+      MUST be Human (ControllerKind.Human).
+    required: true
+    multivalued: false
+    range: TrustedDigitalIdentity
+  assertionType:
+    description: The type of will expressed by the Actor (the issuer)
+    required: true
+    multivalued: false
+    range: AssertionType
+  id:
+    description: >-
+      A resolvable single identifier (serialised as credentialSubject.id) identifying the target of the
+      Assertion. Not an identifier of the Assertion itself, as many Assertions can target the same resource.
+    required: true
+    multivalued: false
+    range: uri
+  digestSRI:
+    description: >-
+      The Subresource Integrity digest of the target, used to ensure that the referenced target is not
+      changed/modified/tampered (still identical in time)
+    required: true
+    multivalued: false
+    range: string
+    slot_uri: cred:digestSRI
+    pattern: "^(sha256|sha384|sha512)-[A-Za-z0-9+/]+={0,2}$"
+
+enums:
+  AssertionType:
+    description: The type of will expressed by the Actor (the issuer) of an Assertion
+    permissible_values:
+      Signature:
+        description: A signature attached to the targeted resource (contracts, SLAs)
+      Consent:
+        description: A signed consent given to the targeted resource (purposes, GDPRs, terms and conditions, etc)
+      Permission:
+        description: A signed permission to allow the targeted resource (Data/Infra/App Provisionings, access to a service, etc)
+      Acceptance:
+        description: A signed acceptance of the targeted resource (agreements, constraints, terms and conditions, etc)
+      Acknowledge:
+        description: A signed acknowledgement of the targeted resource (rules, generic/custom defined targets)
