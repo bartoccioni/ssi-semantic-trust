@@ -4,6 +4,63 @@ This document has the purpose of describing in a very concise and understandable
 - [**What**](#what) is the subject 
 - [**How**](#how) is done
 
+The following diagram shows the three sections and how they relate: the **Who** actors issue the credentials that build the chain of trust, the **What** defines the semantic domain those credentials are expressed in, and the **How** constrains who can do what in that domain.
+
+```mermaid
+flowchart TB
+  subgraph WHO["WHO: the actors of the Trust Scope"]
+    direction TB
+    OWN["<b>Trust Scope Owner</b><br/>Trust Anchor"]
+    TIP["<b>Trusted Identity Providers</b>"]
+    SIP["<b>Semantic Identity Providers</b>"]
+    TYPES["<b>Trusted Identity Types</b><br/>allowed cryptographic + trusted<br/>identity combinations"]
+    PARTY["<b>Parties</b><br/>persons, services, organisations, members"]
+  end
+
+  subgraph WHAT["WHAT: the semantic domain"]
+    direction TB
+    SM["<b>Semantic Model</b>"]
+    VS["Vocabularies (RDFS/OWL)<br/>Schemas (SHACL)"]
+    USE["Use and customise the Model<br/>Attributes, Roles, Permissions"]
+    EXT["Extend the Model<br/>unforeseen IAA entities"]
+    PCS["PartyCredential specialisations"]
+    AS["Assertion specialisations"]
+  end
+
+  subgraph HOW["HOW: who does what"]
+    RC["<b>Rules and Constraints</b><br/>ODRL policies + scope profile"]
+  end
+
+  OWN -- "TrustedDigitalIdentity +<br/>TrustedIdentityProvider credentials" --> TIP
+  OWN -- "TrustedDigitalIdentity credentials" --> SIP
+  OWN -- "declares" --> TYPES
+  OWN -- "TrustScope credential<br/>references" --> VS
+  OWN -- "defines" --> RC
+
+  TIP -- "TrustedDigitalIdentity credentials" --> PARTY
+  TYPES -. "classify" .-> PARTY
+  SIP -- "PartyCredentials" --> PARTY
+  SIP -- "provides" --> SM
+  SIP -- "enforces" --> RC
+
+  SM -- "formalised as" --> VS
+  SM --> USE
+  SM --> EXT
+  SM --> PCS
+  SM --> AS
+  PARTY -- "issue Assertions" --> AS
+
+  RC -- "constrain" --> PARTY
+  RC -. "expressed over" .-> SM
+
+  classDef who fill:#e3f2fd,stroke:#1565c0,color:#0d1b2a
+  classDef what fill:#e8f5e9,stroke:#2e7d32,color:#0d1b2a
+  classDef how fill:#fff3e0,stroke:#e65100,color:#0d1b2a
+  class OWN,TIP,SIP,TYPES,PARTY who
+  class SM,VS,USE,EXT,PCS,AS what
+  class RC how
+```
+
 ## Who
 The **Who** section must describe all the involved Actors in each Trust Scope, starting from the **Owner** who establishes both **Identity and Semantic Providers** up to all the **Parties**.
 
