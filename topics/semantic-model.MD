@@ -102,7 +102,7 @@ The **TrustScope Credential** issued by the **Trust Scope Owner** mainly defines
 - The **Vocabularies** (expressed in RDFS/OWL) that semantically define the terms of the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**.
 - The **Schemas** (expressed as SHACL shapes) that are used to validate the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**. Note that the JSON-LD Contexts referenced by the credentials only map their terms to the IRIs defined in the Vocabularies and do not perform any validation.
 - The **Trusted Identity Providers** that are used to check if a Cryptographic Digital Identity is to be considered Trusted.
-- The list of **Policies** espressed in ODRL that defines all the **Rules** that applies to the **Scope**  
+- The list of **Policies** expressed in ODRL that define all the **Rules** that apply to the **Scope**  
 
 The `TrustScope` credential is defined by the following attributes:
 
