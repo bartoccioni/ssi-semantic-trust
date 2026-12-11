@@ -38,11 +38,13 @@ The `List` is like a summary that contains all the above-mentioned topics and ca
     - [Vocabularies and Schemas](./topics/ssi-trust-architecture.MD#vocabularies-and-schemas)
   - [**How**](./topics/ssi-trust-architecture.MD#how) it is done ([**Who**](./topics/ssi-trust-architecture.MD#who) does [**What**](./topics/ssi-trust-architecture.MD#what))
     - [Rules and Constraints](./topics/ssi-trust-architecture.MD#rules-and-constraints)
+      - [sem-trust ODRL profile](./odrl/sem-trust-odrl-profile.ttl) and its [JSON-LD context](./odrl/sem-trust-odrl-context.jsonld)
     - [Delegation](./topics/ssi-trust-architecture.MD#delegation)
     - [Verification Procedure](./topics/ssi-trust-architecture.MD#verification-procedure)
   - [**Technical Details**](./topics/ssi-trust-architecture.MD#technical-details)
   - [**Trust Relations**](./topics/ssi-trust-architecture.MD#trust-relations) (optional)
   - [**Security Considerations**](./topics/ssi-trust-architecture.MD#security-considerations)
+  - [Example: Organisation Trust Architecture Document](./topics/tad-example-organisation.MD)
 - [Semantic Model in action](./topics/semantic-model-in-action.MD) [WIP]
   - Trust across Anonymous Cryptographic Identities (e.g. AI Agents, Applications, Services)
   - Delegation chain, how to act "on behalf of"

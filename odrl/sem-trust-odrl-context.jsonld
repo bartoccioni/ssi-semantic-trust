@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "stp": "https://w3id.org/sem-trust/v1/odrl-profile#",
+    "issue": "stp:issue",
+    "delegate": "stp:delegate",
+    "present": "stp:present",
+    "holderController": "stp:holderController",
+    "holderTrustLevel": "stp:holderTrustLevel",
+    "holderIdentityProvider": "stp:holderIdentityProvider",
+    "issuerController": "stp:issuerController",
+    "issuerTrustLevel": "stp:issuerTrustLevel",
+    "identityAttributes": "stp:identityAttributes",
+    "identityRoles": "stp:identityRoles",
+    "identityPermissions": "stp:identityPermissions",
+    "delegationDepth": "stp:delegationDepth",
+    "assertionType": "stp:assertionType"
+  }
+}

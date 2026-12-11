@@ -75,6 +75,8 @@ A TAD is written by filling in, in the order below, every section of this guidel
 
 A section that does not apply to the Trust Scope is kept and filled in with "Not applicable" and the reason, so that a reader can tell an omission from a deliberate choice.
 
+A complete example, written for a fictional organisation, is available in [Trust Architecture Document - Organisation example](tad-example-organisation.MD).
+
 ## Scope
 **Purpose**: identify the Trust Scope and its governance, as described in [The Scope - all layers together](digital-identities.MD#the-scope---all-layers-together).
 
@@ -232,20 +234,39 @@ The **What** section establishes how the [**Semantic Model**](semantic-model.MD)
 The **How** section describes the **Rules** and **Constraints** that the Trust Scope Owner wants to enforce on all the Party Types identified in the [**Who**](#who) section when acting in the context of the **Semantic Domain** defined in the [**What**](#what) section: it basically defines **who does what**.
 
 ### Rules and Constraints
-**Purpose**: express the rules that define **Who** does **What**, using ODRL policies. For example, the rule "The party of a certain credential must be a human" becomes:
+**Purpose**: express the rules that define **Who** does **What**, using ODRL policies. The policies use the [**sem-trust ODRL profile**](../odrl/sem-trust-odrl-profile.ttl) (`https://w3id.org/sem-trust/v1/odrl-profile`), which defines the actions and left operands needed to reason over the Semantic Model:
+
+| Term | Kind | Meaning |
+|---|---|---|
+| `issue` | Action | Issuing a credential of the target type, evaluated by the issuers |
+| `delegate` | Action | Issuing a child PartyCredential from the target credential (a kind of `issue`) |
+| `present` | Action | Presenting a credential of the target type, evaluated by the Verifiers |
+| `holderController` / `issuerController` | Left operand | The `controller` of the TrustedDigitalIdentity of the holder / issuer (`Anonymous`, `Human`, `Machine`) |
+| `holderTrustLevel` / `issuerTrustLevel` | Left operand | The `level` of the TrustedDigitalIdentity of the holder / issuer (`Scoped`, `Standard`, `Qualified`) |
+| `holderIdentityProvider` | Left operand | The Trusted Identity Provider that issued the TrustedDigitalIdentity of the holder |
+| `identityAttributes` / `identityRoles` / `identityPermissions` | Left operand | The values of the PartyCredential in the evaluation context (IRIs of the Scope vocabulary) |
+| `delegationDepth` | Left operand | The number of `parentPartyCredential` links (0 = not delegated) |
+| `assertionType` | Left operand | The `assertionType` of the Assertion in the evaluation context |
+
+A policy is always evaluated on one credential, whose type is the policy `target`: the *holder* is its `holder` (or the `humanIdentity` for an Assertion), and the identity values are those of the PartyCredential itself or, for an Assertion, of the PartyCredential presented together with it by its issuer. The terms can be used without prefix by adding the [profile JSON-LD context](../odrl/sem-trust-odrl-context.jsonld) (`https://w3id.org/sem-trust/v1/odrl-context.jsonld`) after the ODRL one.
+
+For example, the rule "The holder of a PartyCredential must be a human" becomes:
 ```json
 {
-  "@context": "http://www.w3.org/ns/odrl.jsonld",
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://w3id.org/sem-trust/v1/odrl-context.jsonld"
+  ],
   "@type": "Set",
   "uid": "https://example.org/policy/human-party",
   "profile": "https://w3id.org/sem-trust/v1/odrl-profile",
   "permission": [
     {
-      "target": "https://example.org/credential-type/PartyCredential",
-      "action": "use",
+      "target": "https://w3id.org/sem-trust/v1/Party",
+      "action": "issue",
       "constraint": [
         {
-          "leftOperand": "TrustedDigitalIdentity.controller",
+          "leftOperand": "holderController",
           "operator": "eq",
           "rightOperand": "Human"
         }
@@ -254,15 +275,17 @@ The **How** section describes the **Rules** and **Constraints** that the Trust S
   ]
 }
 ```
-Note: `TrustedDigitalIdentity.controller` is not a standard ODRL left operand, so it must be defined in an ODRL **profile** of the Trust Scope (referenced by the `profile` property above).
+A Trust Scope that needs further terms defines its own profile, extending the sem-trust one (see the [example](tad-example-organisation.MD#rules-and-constraints)).
 
 Rules can be published in two places:
-- Rules published in `TrustScope.hasScopePolicy` are valid **scope-wide** and must be enforced by the **Semantic Identity Providers** and the **Trusted Identity Providers** when issuing credentials.
-- Rules embedded in a credential's `hasPolicy` (`PartyCredential` or `TrustRelation`) are valid in the scope in which the credential is presented, and are verified by any **Verifier**.
+- Rules published in `TrustScope.hasScopePolicy` are valid **scope-wide**, for all the credentials of the Scope.
+- Rules embedded in a credential's `hasPolicy` (`PartyCredential` or `TrustRelation`) are valid only for that credential, in the scope in which it is presented.
+
+Wherever a rule is published, its **action** states who enforces it: rules on `issue` and `delegate` are enforced by the **Semantic Identity Providers** and the **Trusted Identity Providers** when issuing credentials, rules on `present` are enforced by any **Verifier**.
 
 **Required content**
 - Every rule **MUST** be listed with where it is published and who enforces it.
-- The URI of the ODRL profile defining any non-standard left operand **MUST** be given.
+- The URI of the ODRL profile(s) used **MUST** be given; terms not defined by the sem-trust profile **MUST** be defined in a Scope profile extending it.
 
 **Template**
 
@@ -292,7 +315,10 @@ Rules can be published in two places:
 
 1. Verify the proof, the validity period and the `credentialStatus` of the presented credential, and the holder's Proof of Possession in the Verifiable Presentation.
 2. Resolve the issuer's **TrustedDigitalIdentity** credential, check that the `publicKeyDigest` matches the signing key (Strongly Bound), and that it was issued by one of the `trustedIdentityProviders` of the TrustScope, checking that provider's trusted list (`kind` / `endpoint`).
-3. Check that the issuer is one of the `trustedIssuers` of the TrustScope, and that the TrustScope is signed by the Trust Scope Owner whose key is the pinned [Trust Anchor](#trust-scope-owner).
+3. Check that the issuer is entitled to issue the credential, and that the TrustScope is signed by the Trust Scope Owner whose key is the pinned [Trust Anchor](#trust-scope-owner):
+   - for a PartyCredential without `parentPartyCredential`, the issuer is one of the `trustedIssuers` of the TrustScope;
+   - for a delegated PartyCredential, the issuer is the `holder` of the parent credential (see step 6);
+   - for an Assertion, the `humanIdentity` of the issuer has `controller` **Human**, and the issuer holds a valid PartyCredential of the Scope (verified with this same procedure) satisfying the applicable rules.
 4. Validate the credential against the Scope [schemas](#vocabularies-and-schemas).
 5. Evaluate the `hasScopePolicy` of the TrustScope and the `hasPolicy` of the credential.
 6. If a `parentPartyCredential` is present, check its `parentPartyCredentialDigest` and the [delegation rules](#delegation), and repeat the procedure on the parent credential.
