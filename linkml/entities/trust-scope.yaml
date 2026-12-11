@@ -8,6 +8,7 @@ imports:
   - linkml:types
   - digital-identity
   - identity-provider
+  - ../slots/policy
 default_prefix: st
 default_range: string
 
@@ -21,6 +22,7 @@ classes:
       - vocabularies
       - schemas
       - trustedIdentityProviders
+      - hasScopePolicy
 
 slots:
 # slots for TrustScope

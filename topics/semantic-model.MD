@@ -101,7 +101,8 @@ The **TrustScope Credential** issued by the **Trust Scope Owner** mainly defines
 - The **TrustedIssuers** entitled to issue **Credentials** in the above **Scope**
 - The **Vocabularies** (expressed in RDFS/OWL) that semantically define the terms of the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**.
 - The **Schemas** (expressed as SHACL shapes) that are used to validate the **Credentials** which can be issued by the **TrustedIssuer** in the defined **Scope**. Note that the JSON-LD Contexts referenced by the credentials only map their terms to the IRIs defined in the Vocabularies and do not perform any validation.
-- The **Trusted Identity Providers** are used to check if a Cryptographic Digital Identity is to be considered Trusted.
+- The **Trusted Identity Providers** that are used to check if a Cryptographic Digital Identity is to be considered Trusted.
+- The list of **Policies** espressed in ODRL that defines all the **Rules** that applies to the **Scope**  
 
 The `TrustScope` credential is defined by the following attributes:
 
@@ -112,6 +113,8 @@ The `TrustScope` credential is defined by the following attributes:
 | `vocabularies`           | URI[]             | No        | A list of URIs pointing to the vocabularies (RDFS/OWL) semantically describing the Scope |
 | `schemas`                | URI[]             | No        | A list of URIs pointing to the schemas (SHACL shapes) used to validate credentials in the Scope |
 | `trustedIdentityProviders` | TrustedIdentityProvider[] | Yes       | A list of **Trusted Identity Provider** considered trustworthy in the Scope used to check **Trusted Digital Identities** |
+| `hasScopePolicy`             | policy[] in ODRL | No | A list of `policy` expressed using ODRL to be used as **Rules** to be followed by **Semantic Identity Provider** and by **Trusted Identity Provider** issuing/checking **Scope** credentials. |
+
 
 ## Party Credential 
 

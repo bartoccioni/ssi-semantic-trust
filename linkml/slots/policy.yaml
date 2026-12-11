@@ -15,3 +15,8 @@ slots:
     multivalued: true
     range: string
     slot_uri: odrl:hasPolicy
+  hasScopePolicy:
+    description: A list of `policy` expressed using ODRL to be used as **Rules** to be followed by **Semantic Identity Provider** and by **Trusted Identity Provider** issuing/checking **Scope** credentials.
+    multivalued: true
+    range: string
+    slot_uri: odrl:hasPolicy

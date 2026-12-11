@@ -1,10 +1,11 @@
 # Trust Architecture Document 
-This document has the purpose of describing in a very concise and understandable way the **Architecture of Trust** implemented by one or more **Trust Scopes** and their **relations**. At its core, it must use the semantic model to answer the following questions:
+This section defines the guidelines to write the **Trust Architecture Document** and its content that basically is the description made in a very concise and understandable way of the **Architecture of Trust** implemented by one **Trust Scope**. At its core, is using the semantic model to describe the following elements:
+
 - [**Who**](#who) is involved
 - [**What**](#what) is the subject 
 - [**How**](#how) is done
 
-The following diagram shows the three sections and how they relate: the **Who** actors issue the credentials that build the chain of trust, the **What** defines the semantic domain those credentials are expressed in, and the **How** constrains who can do what in that domain.
+The following diagram shows the three sections and how they relate: the **Who** list all involved actors (parties) issuing/holding the credentials that build the chain of trust, the **What** defines the semantic domain those credentials are expressed in, and the **How** constrains [who](#who) can do [what](#what) in that domain.
 
 ```mermaid
 flowchart TB
@@ -22,7 +23,7 @@ flowchart TB
     SM["<b>Semantic Model</b>"]
     VS["Vocabularies (RDFS/OWL)<br/>Schemas (SHACL)"]
     USE["Use and customise the Model<br/>Attributes, Roles, Permissions"]
-    EXT["Extend the Model<br/>unforeseen IAA entities"]
+    EXT["Integrate the Model<br/>unforeseen IAA entities"]
     PCS["PartyCredential specialisations"]
     AS["Assertion specialisations"]
   end
@@ -40,7 +41,7 @@ flowchart TB
   TIP -- "TrustedDigitalIdentity credentials" --> PARTY
   TYPES -. "classify" .-> PARTY
   SIP -- "PartyCredentials" --> PARTY
-  SIP -- "provides" --> SM
+  OWN -- "defines" --> SM
   SIP -- "enforces" --> RC
 
   SM -- "formalised as" --> VS
@@ -65,20 +66,20 @@ flowchart TB
 The **Who** section must describe all the involved Actors in each Trust Scope, starting from the **Owner** who establishes both **Identity and Semantic Providers** up to all the **Parties**.
 
 ### Trust Scope Owner
-Is a [Cryptographic Digital Identity](digital-identities.MD#cryptographic-identity-layer) that represents the ["Trust Anchor"](https://en.wikipedia.org/wiki/Trust_anchor) (precisely as intended in cryptography) of a Trust Scope, and not only has full control over it, but is also the **starting point** of the "chain of trust" of the **Trust Scope** itself. The **Trust Scope Owner** is the issuer of the following credentials:
+Is a [Cryptographic Digital Identity](digital-identities.MD#cryptographic-identity-layer) that represents the ["Trust Anchor"](https://en.wikipedia.org/wiki/Trust_anchor) (precisely as intended in cryptography) of a Trust Scope, and not only has full control over it, but is also the **starting point** of the "chain of trust" of the **Trust Scope** itself. The **Trust Scope Owner** defines the semantic model specialisation described in the [**What**](#what) section and select both [Trusted Identity Providers](#trusted-identity-providers) and [Semantic Identity Providers](#semantic-identity-providers) by issuing the following credentials:
 
 - [TrustedDigitalIdentity](semantic-model.MD#trusted-digital-identity) credentials for all the selected [Trusted Identity Providers](#trusted-identity-providers) and [Semantic Identity Providers](#semantic-identity-providers). In this case the Owner acts as the bootstrap **Trusted Identity Provider** of the Scope, since, being the Trust Anchor, its identity is trusted by definition
 - [TrustedIdentityProvider](semantic-model.MD#trusted-identity-provider) credentials for all the [Trusted Identity Providers](#trusted-identity-providers)
-- [TrustScope](semantic-model.MD#trust-scope) credential that contains all information defining the **Trust Scope** itself.
+- [TrustScope](semantic-model.MD#trust-scope) credential that contains all information defining the **Trust Scope** itself including the list of [Trusted Identity Providers](#trusted-identity-providers) and [Semantic Identity Providers](#semantic-identity-providers).
 
 ### Trusted Identity Providers
-One or more [Trusted Digital Identity](semantic-model.MD#trusted-digital-identity) that must guarantee trustworthiness of all the **Parties** at the cryptography level by issuing the [TrustedDigitalIdentity](semantic-model.MD#trusted-digital-identity) credentials and their [Type](#trusted-identity-types), especially when the "Human in the Loop" is mandatory.
+One or more [Trusted Digital Identity](semantic-model.MD#trusted-digital-identity) that must guarantee trustworthiness of all the **Parties** at the cryptography level by issuing the [TrustedDigitalIdentity](semantic-model.MD#trusted-digital-identity) credentials and their [Party Types](#party-types), especially when the "Human in the Loop" is mandatory.
 
-### Trusted Identity Types
-The list of the allowed Parties [cryptographic and trusted identity](digital-identities.MD#cryptographic-and-trusted-identity-layers-combined) combinations, clearly stating when the `controller` is **Human**
+### Party Types
+The list of the allowed all **Party Type** describing the role played in the **Trust Scope** and alongside their [cryptographic and trusted identity layers combination](digital-identities.MD#cryptographic-and-trusted-identity-layers-combined), clearly stating when the `controller` is **Human**
 
 ### Semantic Identity Providers
-One or more [Trusted Digital Identities](semantic-model.MD#trusted-digital-identity) that are selected by the **Trust Scope Owner**, that must provide the semantic model of what is defined in the [**What**](#what) section and ensure the application of all the **rules** defined in the [**How**](#how) section.
+One or more [Trusted Digital Identities](semantic-model.MD#trusted-digital-identity) that are selected by the **Trust Scope Owner**, entitled to issue, suspend and revoke all semantic model credentials defined in the [**What**](#what) section and ensure the application of all the **rules** defined in the [**How**](#how) section.
 
 ## What
 The **What** section establishes how the [**Semantic Model**](semantic-model.MD) is used in the **Domain** of the **Trust Scope** and how it is extended to cover unforeseen use cases. Concretely, is the ontology of the semantic model translated into vocabulary and schema used to check all the Verifiable Credentials used within the context of the **Trust Scope**, including `TrustScope`, `TrustedIdentityProvider`, and `TrustedDigitalIdentity` that are used in the [**Who**](#who) section. 
@@ -86,7 +87,7 @@ The **What** section establishes how the [**Semantic Model**](semantic-model.MD)
 ### Use and customise the Model
 Here is where the IAA scope is implemented and formalised, listing all the foreseen Attributes, Roles, and Permissions that will be used in the **Trust Scope** 
 
-### Extend the Model
+### Integrate the Model
 Here is where all unforeseen IAA entities can be defined and added to the standard Model to be used in the **Trust Scope** 
 
 ### PartyCredential specialisations
@@ -121,4 +122,5 @@ The rules and constraints are used to define **Who** does **What** and are expre
   ]
 }
 ```
+Rules published in TrustScope.hasScopePolicy are considered to be valid scope-wide and must be enforced by **Semantic Identity Provider** and **Trusted Identity Provider**. Rules embedded in Party.hasPolicy are to be cosidered valid in the scope on which the credential is presented and verified by any **verifier**.
 Note: `TrustedDigitalIdentity.controller` is not a standard ODRL left operand, so it must be defined in an ODRL **profile** of the Trust Scope (referenced by the `profile` property above).
