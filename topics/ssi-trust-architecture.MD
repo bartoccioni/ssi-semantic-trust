@@ -75,7 +75,9 @@ A TAD is written by filling in, in the order below, every section of this guidel
 
 A section that does not apply to the Trust Scope is kept and filled in with "Not applicable" and the reason, so that a reader can tell an omission from a deliberate choice.
 
-A complete example, written for a fictional organisation, is available in [Trust Architecture Document - Organisation example](tad-example-organisation.MD).
+Two complete examples, written for fictional Scopes, are available:
+- [Organisation example](tad-example-organisation.MD): employees, contractors and internal services of a company;
+- [AI Agentic Ecosystem example](tad-example-agentic-ecosystem.MD): AI agents acting on behalf of persons and organisations, with delegation chains, human-in-the-loop authorisations and a federation with another ecosystem.
 
 ## Scope
 **Purpose**: identify the Trust Scope and its governance, as described in [The Scope - all layers together](digital-identities.MD#the-scope---all-layers-together).

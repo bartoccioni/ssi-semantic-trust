@@ -115,3 +115,14 @@ This scope is defined by a data space Governance Authority that wants to define 
 | Semantic Model | Identity information, Roles, Rights, Permissions (defined using Verifiable Credentials) |
 | Semantic ID Issuers | The trusted digital identities controlled by the data space governance authority that are entitled to issue VC containing semantic information  |
 | Technical Info | SSI-Based + Bitstring Status List |
+
+#### IA Agentic Ecosystem 
+This scope is defined by an organisation that onboards its end-users with Identity, Roles, Permissions, etc to be used to implement IAA within the ecosystem. The organisation also onboards AI agents and MCPs as trusted parties with a minimal set of permissions but can be delegated temporarly by the end users
+
+| Scope element        | Description |
+| --- | ----------- |
+| Scope Owner | The organisation itself |
+| Trusted ID Provider | The organisation itself for both Humans and Machines (services and AI agents) |
+| Semantic Model | Identity information, Hierarchy information, Roles, Permissions (defined using Verifiable Credentials) |
+| Semantic ID Issuers | The trusted digital identities controlled by the organisation that are entitled to issue VC containing semantic information, such as the Identity, Authentication and Authorisation (IAA) information used by all the parties |
+| Technical Info | SSI-Based Strongly Bound + Bitstring Status List |
