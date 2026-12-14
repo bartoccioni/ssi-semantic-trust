@@ -1,0 +1,226 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2"
+  ],
+  "id": "urn:uuid:c3736a7f-d9dc-5e21-837f-264a29943463",
+  "type": [
+    "VerifiablePresentation"
+  ],
+  "holder": "did:key:zDnaeop9v2fYKEwRANDYVPrpSSM7hwweEbknhCmRsuD1tCyTd",
+  "verifiableCredential": [
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.agentnet.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "PartyCredential",
+        "AgentPartyCredential"
+      ],
+      "id": "urn:uuid:26b050c4-8bab-5cd8-a219-c65279199326",
+      "issuer": "did:key:zDnaedWczNeMJE3bHoqGSH5NpoT4PUmTzxavaGeCAC7RDBVKj",
+      "validFrom": "2026-12-11T09:00:00Z",
+      "validUntil": "2027-01-05T09:00:00Z",
+      "credentialSubject": {
+        "id": "did:key:zDnaeop9v2fYKEwRANDYVPrpSSM7hwweEbknhCmRsuD1tCyTd",
+        "type": "Party",
+        "holderIdentity": "https://trust.agentnet.example/agent-idp/tdi/hotel-agent",
+        "trustScope": "https://trust.agentnet.example/trust-scope",
+        "identityRoles": [
+          "https://agentnet.example/vocab#Buyer"
+        ],
+        "identityPermissions": [
+          "https://agentnet.example/vocab#Discover",
+          "https://agentnet.example/vocab#Negotiate",
+          "https://agentnet.example/vocab#Purchase"
+        ],
+        "delegatable": false,
+        "parentPartyCredential": "urn:uuid:5418dd3c-38f6-5c81-84c7-dc8882cec45e",
+        "parentPartyCredentialDigest": "sha384-r4oRfOKt6GM96rdfp0+TnNCYm4NvX4FAG1kALYvs2GFZXDq+DZnNUuIdQz4GLZ2W",
+        "mandate": "Travel services for the trip of 2027-03",
+        "spendingLimit": 800,
+        "currency": "EUR",
+        "autonomyLevel": "https://agentnet.example/vocab#Autonomy-Bounded",
+        "agentSoftware": "https://trust.agentnet.example/certification/wayfinder-agent-2.1.0"
+      },
+      "credentialStatus": {
+        "id": "https://agents.wayfinder.example/status/travel-agent#0",
+        "type": "BitstringStatusListEntry",
+        "statusPurpose": "revocation",
+        "statusListIndex": "0",
+        "statusListCredential": "https://agents.wayfinder.example/status/travel-agent"
+      }
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.agentnet.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "PartyCredential",
+        "AgentPartyCredential"
+      ],
+      "id": "urn:uuid:5418dd3c-38f6-5c81-84c7-dc8882cec45e",
+      "issuer": "did:key:zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd",
+      "validFrom": "2026-12-11T09:00:00Z",
+      "validUntil": "2027-01-10T09:00:00Z",
+      "credentialSubject": {
+        "id": "did:key:zDnaedWczNeMJE3bHoqGSH5NpoT4PUmTzxavaGeCAC7RDBVKj",
+        "type": "Party",
+        "holderIdentity": "https://trust.agentnet.example/agent-idp/tdi/travel-agent",
+        "trustScope": "https://trust.agentnet.example/trust-scope",
+        "identityRoles": [
+          "https://agentnet.example/vocab#Buyer"
+        ],
+        "identityPermissions": [
+          "https://agentnet.example/vocab#Discover",
+          "https://agentnet.example/vocab#Negotiate",
+          "https://agentnet.example/vocab#Purchase"
+        ],
+        "delegatable": true,
+        "parentPartyCredential": "urn:uuid:e56e005e-834e-52c5-9d4f-4472f9bb5d76",
+        "parentPartyCredentialDigest": "sha384-3x2S6yGYvIH19l0RZRwe76ydqrrCLa0xNhsPNmCVPZ5gxP/slPKMr2IeDLKXPIx7",
+        "mandate": "Travel services for the trip of 2027-03",
+        "spendingLimit": 2000,
+        "currency": "EUR",
+        "autonomyLevel": "https://agentnet.example/vocab#Autonomy-Bounded",
+        "agentSoftware": "https://trust.agentnet.example/certification/wayfinder-agent-2.1.0"
+      },
+      "credentialStatus": {
+        "id": "https://wallet.example/status/a7c1f3#0",
+        "type": "BitstringStatusListEntry",
+        "statusPurpose": "revocation",
+        "statusListIndex": "0",
+        "statusListCredential": "https://wallet.example/status/a7c1f3"
+      }
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.agentnet.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "PartyCredential",
+        "PrincipalPartyCredential"
+      ],
+      "id": "urn:uuid:e56e005e-834e-52c5-9d4f-4472f9bb5d76",
+      "issuer": "did:web:trust.agentnet.example:membership",
+      "validFrom": "2026-12-11T09:00:00Z",
+      "validUntil": "2027-12-11T09:00:00Z",
+      "credentialSubject": {
+        "id": "did:key:zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd",
+        "type": "Party",
+        "holderIdentity": "urn:uuid:ee7b6758-e8f0-52eb-bdc8-a9106bc0fb78",
+        "trustScope": "https://trust.agentnet.example/trust-scope",
+        "identityRoles": [
+          "https://agentnet.example/vocab#Buyer"
+        ],
+        "identityPermissions": [
+          "https://agentnet.example/vocab#Discover",
+          "https://agentnet.example/vocab#Negotiate",
+          "https://agentnet.example/vocab#Purchase"
+        ],
+        "identityAttributes": [
+          "https://agentnet.example/vocab#Jurisdiction-EU"
+        ],
+        "delegatable": true,
+        "pseudonym": "an-p-2bd806c97f0e"
+      },
+      "credentialStatus": {
+        "id": "https://trust.agentnet.example/membership/status/1#2",
+        "type": "BitstringStatusListEntry",
+        "statusPurpose": "revocation",
+        "statusListIndex": "2",
+        "statusListCredential": "https://trust.agentnet.example/membership/status/1"
+      }
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.agentnet.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "TrustedDigitalIdentityCredential"
+      ],
+      "id": "urn:uuid:ee7b6758-e8f0-52eb-bdc8-a9106bc0fb78",
+      "issuer": "did:web:qtsp.example",
+      "validFrom": "2026-12-11T09:00:00Z",
+      "validUntil": "2027-12-11T09:00:00Z",
+      "credentialSubject": {
+        "id": "did:key:zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd",
+        "type": "TrustedDigitalIdentity",
+        "publicKeyId": "did:key:zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd#zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd",
+        "publicKeyDigest": "sha384-39kgQDyBbRd18R0n24yTrVAauyFYHRQvJMi2hpkhZOf7eqph8tL0CATST2ZbsgPV",
+        "controller": "Human",
+        "level": "Qualified"
+      }
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.agentnet.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "OfferCredential"
+      ],
+      "id": "https://staywell.example/offers/2027-03-0042",
+      "issuer": "did:web:staywell.example",
+      "validFrom": "2026-12-11T09:00:00Z",
+      "validUntil": "2026-12-20T23:59:59Z",
+      "credentialSubject": {
+        "id": "https://staywell.example/offers/2027-03-0042#offer",
+        "type": "Offer",
+        "seller": "https://trust.agentnet.example/membership/staywell",
+        "description": "Double room, 4 nights, from 2027-03-14 to 2027-03-18",
+        "price": 650,
+        "currency": "EUR",
+        "terms": "https://staywell.example/terms/v3"
+      },
+      "relatedResource": [
+        {
+          "id": "https://staywell.example/terms/v3",
+          "digestSRI": "sha384-u2MO2bQHim7VsS+FYOoHPz62ZNZExPjF9XfMj1MiGwXulF1HauRr3Scy3blLkxWX"
+        }
+      ]
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.agentnet.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "AssertionCredential",
+        "PurchaseAuthorisation"
+      ],
+      "id": "urn:uuid:387c2f2b-f7c1-5bcb-9663-dcf6beb18f94",
+      "issuer": "did:key:zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd",
+      "validFrom": "2026-12-11T09:00:00Z",
+      "credentialSubject": {
+        "id": "https://staywell.example/offers/2027-03-0042",
+        "type": "OfferCredential",
+        "assertionType": "Permission",
+        "humanIdentity": "urn:uuid:ee7b6758-e8f0-52eb-bdc8-a9106bc0fb78",
+        "digestSRI": "sha384-ZCUaQI/Z+HGpNaZIK2Hvi6cfdym6KEd3QwFHp2Lp6Vcc0JLHAKfzYZ1LrhyktXPB"
+      },
+      "credentialStatus": {
+        "id": "https://wallet.example/status/a7c1f3#1",
+        "type": "BitstringStatusListEntry",
+        "statusPurpose": "revocation",
+        "statusListIndex": "1",
+        "statusListCredential": "https://wallet.example/status/a7c1f3"
+      }
+    }
+  ]
+}

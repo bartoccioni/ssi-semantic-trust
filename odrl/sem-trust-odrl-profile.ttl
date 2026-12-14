@@ -14,7 +14,7 @@
 #
 # EVALUATION CONTEXT
 # A policy is always evaluated on one credential C, whose type is the policy `target`:
-#   - "holder"  is the holder of C: PartyCredential.holder, or Assertion.humanIdentity for an Assertion;
+#   - "holder"  is the holder of C, identified by PartyCredential.holderIdentity, or Assertion.humanIdentity for an Assertion;
 #   - "issuer"  is the issuer of C;
 #   - the identity attributes, roles and permissions are those of C when C is a PartyCredential, or those
 #     of the PartyCredential presented together with C by its issuer when C is an Assertion.
@@ -56,24 +56,24 @@ stp:present
 # Left operands - identity of the holder and of the issuer
 ########################################################################
 
-stp:holderController
+stp:holderIdentityController
     a odrl:LeftOperand ;
-    skos:prefLabel "holder controller"@en ;
-    skos:definition "The `controller` (ControllerKind) of the TrustedDigitalIdentity of the holder. Right operand: one of \"Anonymous\", \"Human\", \"Machine\"."@en ;
+    skos:prefLabel "holder identity controller"@en ;
+    skos:definition "The `controller` (ControllerKind) of the TrustedDigitalIdentity referenced by `holderIdentity`. Right operand: one of \"Anonymous\", \"Human\", \"Machine\"."@en ;
     rdfs:range xsd:string ;
     rdfs:seeAlso st:controller .
 
-stp:holderTrustLevel
+stp:holderIdentityTrustLevel
     a odrl:LeftOperand ;
-    skos:prefLabel "holder trust level"@en ;
-    skos:definition "The `level` (TrustLevel) of the TrustedDigitalIdentity of the holder. Right operand: one of \"Scoped\", \"Standard\", \"Qualified\"."@en ;
+    skos:prefLabel "holder identity trust level"@en ;
+    skos:definition "The `level` (TrustLevel) of the TrustedDigitalIdentity referenced by `holderIdentity`. Right operand: one of \"Scoped\", \"Standard\", \"Qualified\"."@en ;
     rdfs:range xsd:string ;
     rdfs:seeAlso st:level .
 
 stp:holderIdentityProvider
     a odrl:LeftOperand ;
     skos:prefLabel "holder identity provider"@en ;
-    skos:definition "The `trustedIssuer` (publicKeyId) of the Trusted Identity Provider that issued the TrustedDigitalIdentity of the holder."@en ;
+    skos:definition "The `trustedIssuer` (publicKeyId) of the Trusted Identity Provider that issued the TrustedDigitalIdentity referenced by `holderIdentity`."@en ;
     rdfs:range xsd:anyURI .
 
 stp:issuerController

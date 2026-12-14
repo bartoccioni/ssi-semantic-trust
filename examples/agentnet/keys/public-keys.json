@@ -1,0 +1,132 @@
+[
+  {
+    "publicKeyId": "did:web:trust.agentnet.example#owner-key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "onI1XybosboLeJv0waalMdnFsnc0UPFl0E6ee2WBR6o",
+      "y": "MO7fA0pQgXDiWCviJbEwpsnPmNN0gjJsWeG5k34-ffk"
+    },
+    "publicKeyDigest": "sha384-YsjXTtMabAViGyax75GIKk1d1fq+9an/ifOSWGNzjbT8wu9EpIdR/3kA4cc3+abI"
+  },
+  {
+    "publicKeyId": "did:web:qtsp.example#key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "KkGnY_mxWWWrlox8i7JNOGTrUmSAtDCm1J8cZ9m1WVs",
+      "y": "mDE_sszQxn3g4skgseWOlqFX5x3nqUqbjA7YXNzXNfs"
+    },
+    "publicKeyDigest": "sha384-dGPYxLwuS7ketVJ7atw9nL2yb0zwaiEZGZFmWMb60OHDSGIryMnRXfC7SBjPuyBB"
+  },
+  {
+    "publicKeyId": "did:web:trust.agentnet.example:member-idp#key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "5Y4ppqh7SFhBiq_6kBRuPjvciZxY5bN78QRF8KDfjuk",
+      "y": "xNi_GUTu6iHad48zisoJyx_Eb94J70t4S2O_MdcmKfU"
+    },
+    "publicKeyDigest": "sha384-/qfVqNfu8MeTAv6/46kHGt2klDIE7LdghMHpZHDxH0r6J7md5ETINLgq/s8bGvrC"
+  },
+  {
+    "publicKeyId": "did:web:trust.agentnet.example:agent-idp#key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "1N0vFy_PfVgfV6GA5PPjYsX6d3fNK9c5fFhiat0HQoE",
+      "y": "QN8okOh6Cntcw1QpUZ24H813cpGnC4tvhExFJHvKqkc"
+    },
+    "publicKeyDigest": "sha384-UYI4XC5VDkZdxp+7a3HHMrr/i1MdKBBO3lxaZRopkuvjeIDwtWpRIfs+v9hs6bgK"
+  },
+  {
+    "publicKeyId": "did:web:trust.agentnet.example:membership#key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "fTuaVnuxRQ0aAtnksSYzHgxHMKr2U5ipKOLzU0fH0hs",
+      "y": "xRNw34h7oELyGSvcaX_b0MOfYrrd4Md9kOb1FBv8Qu4"
+    },
+    "publicKeyDigest": "sha384-lcTwtEFIBN5F1dZZvbz2c+WQA62LzoTn36uQMAizxEeQYd9Nk+58d/lKxrY9rcIE"
+  },
+  {
+    "publicKeyId": "did:web:trust.agentnet.example:certification#key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "HfS3g1OlqjWLf-wT3utIrup9UKFj_NyVomWlDid19CI",
+      "y": "_JXFT5s5QE38um4V71FKuddjZhQXQsdmHmLs-NDIK1U"
+    },
+    "publicKeyDigest": "sha384-VnPj155/f+eISY2TM04+JzBjTccd3rPPC4rSRnNFSRQIz/AJs6GGzqJmo4TZX8Nj"
+  },
+  {
+    "publicKeyId": "did:web:staywell.example#key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "OupfiyR3r9I0pob1jt0KofV72rmd5Xxld5FQ54kXE8Q",
+      "y": "f8Z3OdHm2jsoMgECl8V4yXVK5iqDqjOqQAOQFuFG6ww"
+    },
+    "publicKeyDigest": "sha384-IBWSzHJYffjWdQYVpAayYjj98xnVqicNz3n/YB7K5WCRtuQHVn/Nz4ing68uqInN"
+  },
+  {
+    "publicKeyId": "did:web:wayfinder.example#key-1",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "Lz20zev0kofV2BsV4jk90Asu8ez-NkKdRfxPQPvZRrw",
+      "y": "5dtXgIFGizuNktXHsqwgU40GRz9FO2Ji3t6qeL0RiT4"
+    },
+    "publicKeyDigest": "sha384-UBhGZN7FpIsyoHj9RsVTfQRk/enbz4C/K2A9BFuCerRPPecYOJZfKwRFKcSmLd8b"
+  },
+  {
+    "publicKeyId": "did:key:zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd#zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "Xzkp4RzCf0VHcHi-B2135ca9OSS6zh8iLUKtv0oL0hQ",
+      "y": "jHaAoWZscWGg2rZEH1hp-XQysJE4YL1JrdDtsqVr_ow"
+    },
+    "publicKeyDigest": "sha384-39kgQDyBbRd18R0n24yTrVAauyFYHRQvJMi2hpkhZOf7eqph8tL0CATST2ZbsgPV"
+  },
+  {
+    "publicKeyId": "did:key:zDnaebsgDHEuCK4di63bpYSZ6HVt9GLcEUyZtve8aM9mLRa8X#zDnaebsgDHEuCK4di63bpYSZ6HVt9GLcEUyZtve8aM9mLRa8X",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "qgaflPk1jeMA_ZgTO9tEaeMDFE9GrPofj9QlUHyGfcg",
+      "y": "5jt9io3e2TsCxxMRlxP1WwaEAfkf-5iEzAHFLLFh-ZY"
+    },
+    "publicKeyDigest": "sha384-3Ju2U70LTQUxyPQIVNn1q1jTg9UALfuZ0Tppk8RT4akYMsjYDLlAvcBzKDsvq39x"
+  },
+  {
+    "publicKeyId": "did:key:zDnaedWczNeMJE3bHoqGSH5NpoT4PUmTzxavaGeCAC7RDBVKj#zDnaedWczNeMJE3bHoqGSH5NpoT4PUmTzxavaGeCAC7RDBVKj",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "wlkoEHV8Z7OEd_2L0lGHb6PYqNemn1GuUgi29nyXeX4",
+      "y": "ziT97iUt4WvxMLr7OQmXQzR1HHo8JQ_AxDxkQqQ1hk4"
+    },
+    "publicKeyDigest": "sha384-Ta8DeOiMtAsXMxy3bE72FAgWFkoT9IdPa8Phr88kVngvERGqjPLw2vA/u4Qqo0oS"
+  },
+  {
+    "publicKeyId": "did:key:zDnaeop9v2fYKEwRANDYVPrpSSM7hwweEbknhCmRsuD1tCyTd#zDnaeop9v2fYKEwRANDYVPrpSSM7hwweEbknhCmRsuD1tCyTd",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "W2vd29WC1aG0WzNRK4ZE4i6Att0zmgcVdiVsEc58ttA",
+      "y": "FbgCjKeLz3KPf9l3pa7FOGlBzPKR-QnMIh_zO0eK8xk"
+    },
+    "publicKeyDigest": "sha384-2VP+o2O2SuE21x56RZZKKFxEKb4o6fJDj5PNfVgCbkeA30oPHBtoETq5nDpFI+G6"
+  },
+  {
+    "publicKeyId": "did:key:zDnaedyYEVhT7rjMcSgp2KHvmFhviPbSodHAU4xqJcPdk5ScQ#zDnaedyYEVhT7rjMcSgp2KHvmFhviPbSodHAU4xqJcPdk5ScQ",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "yT51yujJ01Lue_NgboSL70f9JuQiGo99bXfmNoL5A1k",
+      "y": "Ih27SJ0vf09PDDoHGVNXsxD0OjkXSAK5aFNEzk4TJs4"
+    },
+    "publicKeyDigest": "sha384-mq/OD6CEPCFyLSkmx8Yi3poU4WAjMT6CTphjQxlZfToxXTKfBC7zN9LrMUNVmlCC"
+  }
+]

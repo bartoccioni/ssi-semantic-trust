@@ -42,7 +42,7 @@ An example of this is the **MembershipPartyCredential** issued by a Trusted Issu
 The following **NaturalPersonPartyCredential** example represents the scenario where the Participant **did:web:did.actor:alice** is issuing a credential that asserts several claims (givenName, surname, idRoles etc).
 This Credential is not published (the **id** is not public) and MUST be stored in the wallet of the holder. 
 
-Note that the `holder` property is a resolvable link to a **Strongly Bound TrustedDigitalIdentity** credential, whose `publicKeyId` references the keypair of the **Holder** (in this example a `did:key` identifying the public key of the target wallet).
+Note that the `holderIdentity` property is a resolvable link to a **Strongly Bound TrustedDigitalIdentity** credential, whose `publicKeyId` references the keypair of the **Holder** (in this example a `did:key` identifying the public key of the target wallet).
 
 ```json
 {
@@ -57,7 +57,7 @@ Note that the `holder` property is a resolvable link to a **Strongly Bound Trust
   "issuer": "did:web:did.actor:alice",
   "validFrom": "2024-01-01T00:00:00Z",
   "credentialSubject": {
-    "holder": "https://did.actor/alice/credentials/trusted-digital-identity/bob-wallet",
+    "holderIdentity": "https://did.actor/alice/credentials/trusted-digital-identity/bob-wallet",
     "trustScope": "https://did.actor/alice/credentials/trust-scope",
     "givenName": "Bob",
     "surname": "Smith",

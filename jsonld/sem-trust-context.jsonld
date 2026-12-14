@@ -1,0 +1,60 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "st": "https://w3id.org/sem-trust/v1/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+    "TrustedDigitalIdentityCredential": "st:TrustedDigitalIdentityCredential",
+    "TrustedIdentityProviderCredential": "st:TrustedIdentityProviderCredential",
+    "TrustScopeCredential": "st:TrustScopeCredential",
+    "PartyCredential": "st:PartyCredential",
+    "AssertionCredential": "st:AssertionCredential",
+    "TrustRelationCredential": "st:TrustRelationCredential",
+
+    "TrustedDigitalIdentity": "st:TrustedDigitalIdentity",
+    "TrustedIdentityProvider": "st:TrustedIdentityProvider",
+    "TrustScope": "st:TrustScope",
+    "Party": "st:Party",
+    "Assertion": "st:Assertion",
+    "TrustRelation": "st:TrustRelation",
+    "TrustMapping": "st:TrustMapping",
+
+    "publicKeyId": { "@id": "st:publicKeyId", "@type": "@id" },
+    "publicKeyDigest": "st:publicKeyDigest",
+    "controller": "st:controller",
+    "level": "st:level",
+
+    "trustedIssuer": { "@id": "st:trustedIssuer", "@type": "@id" },
+    "providerType": "st:providerType",
+    "kind": "st:kind",
+    "endpoint": { "@id": "st:endpoint", "@type": "@id" },
+
+    "scopeDescription": "st:scopeDescription",
+    "trustedIssuers": { "@id": "st:trustedIssuers", "@type": "@id" },
+    "vocabularies": { "@id": "st:vocabularies", "@type": "@id" },
+    "schemas": { "@id": "st:schemas", "@type": "@id" },
+    "trustedIdentityProviders": { "@id": "st:trustedIdentityProviders", "@type": "@id" },
+    "hasScopePolicy": { "@id": "odrl:hasPolicy", "@type": "@id" },
+
+    "holderIdentity": { "@id": "st:holderIdentity", "@type": "@id" },
+    "trustScope": { "@id": "st:trustScope", "@type": "@id" },
+    "hasPolicy": { "@id": "odrl:hasPolicy", "@type": "@id" },
+    "identityAttributes": { "@id": "st:identityAttributes", "@type": "@id" },
+    "identityRoles": { "@id": "st:identityRoles", "@type": "@id" },
+    "identityPermissions": { "@id": "st:identityPermissions", "@type": "@id" },
+    "delegatable": { "@id": "st:delegatable", "@type": "xsd:boolean" },
+    "parentPartyCredential": { "@id": "st:parentPartyCredential", "@type": "@id" },
+    "parentPartyCredentialDigest": "st:parentPartyCredentialDigest",
+
+    "humanIdentity": { "@id": "st:humanIdentity", "@type": "@id" },
+    "assertionType": "st:assertionType",
+
+    "trustorScope": { "@id": "st:trustorScope", "@type": "@id" },
+    "trustedScope": { "@id": "st:trustedScope", "@type": "@id" },
+    "mappings": "st:mappings",
+    "trusted": { "@id": "st:trusted", "@type": "@id" },
+    "translated": { "@id": "st:translated", "@type": "@id" }
+  }
+}

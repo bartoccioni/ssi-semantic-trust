@@ -1,0 +1,44 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "an": "https://agentnet.example/vocab#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+    "MembershipPartyCredential": "an:MembershipPartyCredential",
+    "PrincipalPartyCredential": "an:PrincipalPartyCredential",
+    "LegalRepresentativePartyCredential": "an:LegalRepresentativePartyCredential",
+    "AgentPartyCredential": "an:AgentPartyCredential",
+    "AgentTrustedDigitalIdentityCredential": "an:AgentTrustedDigitalIdentityCredential",
+    "PurchaseAuthorisation": "an:PurchaseAuthorisation",
+    "ContractSignature": "an:ContractSignature",
+    "AgentDisclosureAcknowledgement": "an:AgentDisclosureAcknowledgement",
+    "AgentConformanceCredential": "an:AgentConformanceCredential",
+    "AgentSoftwareRelease": "an:AgentSoftwareRelease",
+    "OfferCredential": "an:OfferCredential",
+    "Offer": "an:Offer",
+
+    "legalName": "an:legalName",
+    "organizationIdentifier": "an:organizationIdentifier",
+    "pseudonym": "an:pseudonym",
+    "givenName": "an:givenName",
+    "surname": "an:surname",
+    "mandate": "an:mandate",
+    "spendingLimit": { "@id": "an:spendingLimit", "@type": "xsd:decimal" },
+    "currency": "an:currency",
+    "autonomyLevel": { "@id": "an:autonomyLevel", "@type": "@id" },
+    "agentSoftware": { "@id": "an:agentSoftware", "@type": "@id" },
+    "attestedCodeDigest": "an:attestedCodeDigest",
+
+    "softwareProvider": { "@id": "an:softwareProvider", "@type": "@id" },
+    "softwareName": "an:softwareName",
+    "version": "an:version",
+    "codeDigest": "an:codeDigest",
+    "conformanceLevel": { "@id": "an:conformanceLevel", "@type": "@id" },
+    "evaluationReport": { "@id": "an:evaluationReport", "@type": "@id" },
+
+    "seller": { "@id": "an:seller", "@type": "@id" },
+    "price": { "@id": "an:price", "@type": "xsd:decimal" },
+    "terms": { "@id": "an:terms", "@type": "@id" }
+  }
+}

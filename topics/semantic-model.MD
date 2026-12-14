@@ -135,14 +135,14 @@ The `PartyCredential` is defined by the following attributes:
 
 | Attribute               | Type   | Mandatory | Comment                                           |
 |-------------------------|------------------|-----------|---------------------------------------------------|
-| `holder`                | TrustedDigitalIdentity | Yes | A resolvable link to a **Strongly Bound TrustedDigitalIdentity** identifying the Holder who can do the **Proof of Possession** of this credential |
+| `holderIdentity`        | TrustedDigitalIdentity | Yes | A resolvable link to a **Strongly Bound TrustedDigitalIdentity** identifying the Holder who can do the **Proof of Possession** of this credential |
 | `trustScope`            | TrustScopeCredential  | No | A resolvable link to a **TrustScopeCredential** used to validate this credential (issuers, attributes, roles, permissions) in the **Scope** | 
 | `hasPolicy`             | policy[] in ODRL | No | A list of `policy` expressed using ODRL to be used to verify if the credential is to be considered "active" in the **Scope** |
 | `identityAttributes`    | Attribute[]         | No | A list of Identity Attributes (defined in the scope schema/vocabulary), to be used in an Attribute-Based Access Control (ABAC) context | 
 | `identityRoles`         | Role[]         | No | A list of Identity Roles (defined in the scope schema/vocabulary), to be used in a Role-Based Access Control (RBAC) context | 
 | `identityPermissions`   | Permission[]         | No | A list of Identity Permissions (defined in the scope schema/vocabulary), to be used in a Permission-Based Access Control context | 
 | `delegatable`           | Boolean  | No | A flag that establishes if the credential can be used as `parentPartyCredential` of a child party credential | 
-| `parentPartyCredential` | PartyCredential  | No | A resolvable link to the parent **PartyCredential** where the **holder** MUST be equal to the **issuer** of this credential (same public key and digest) | 
+| `parentPartyCredential` | PartyCredential  | No | A resolvable link to the parent **PartyCredential** whose **holderIdentity** MUST be equal to the **issuer** of this credential (same public key and digest) | 
 | `parentPartyCredentialDigest` | String  | No | The digest (hash) of the `parentPartyCredential` resolved credential used to ensure the integrity of the chain. Mandatory when `parentPartyCredential` is present | 
 | `credentialStatus` | Status | No | Optional, used to enable the revocation/suspension of the credential, see [VC Data Model v 2.0 - Status](https://www.w3.org/TR/vc-data-model-2.0/#status) |
 
@@ -158,7 +158,7 @@ Here is an example of a value/description type of Role:
 | `HR-Manager`  | Human Resource manager |
 
 **VERY IMPORTANT NOTE**
-To enable the delegation (Power Of Attorney-like ) using the **PartyCredential**, the `parentPartyCredential` property must refer to a credential that has `delegatable` set to `true`, that is a superset of the `identityAttributes`, `identityRoles` and `identityPermissions` properties with no exception and the **TrustedDigitalIdentity** identified by the **parentPartyCredential.holder** property MUST match the **issuer** of this credential to prove that the delegation is valid.
+To enable the delegation (Power Of Attorney-like ) using the **PartyCredential**, the `parentPartyCredential` property must refer to a credential that has `delegatable` set to `true`, that is a superset of the `identityAttributes`, `identityRoles` and `identityPermissions` properties with no exception and the **TrustedDigitalIdentity** identified by the **parentPartyCredential.holderIdentity** property MUST match the **issuer** of this credential to prove that the delegation is valid.
 
 
 # Extend your trust

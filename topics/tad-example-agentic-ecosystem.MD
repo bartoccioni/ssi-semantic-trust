@@ -7,6 +7,8 @@ It shows how the Semantic Model handles the trust problems specific to AI agents
 - **human in the loop**: high-impact actions require an [Assertion](#assertions-specialisations) issued by a Human;
 - **kill switch**: every agent credential is short-lived and revocable by its principal at any time.
 
+The Verifiable Credentials implementing this TAD, with a generator and a validator, are in [examples/agentnet](../examples/agentnet/README.md).
+
 ## Scope
 
 | Item | Value |
@@ -75,13 +77,18 @@ The core types of the [sem-trust model](../linkml/sem-trust.yaml) are reused unc
 |---|---|---|---|---|
 | Role | Buyer | `https://agentnet.example/vocab#Buyer` | Can buy services | Principal Person, Member Organisation, Legal Representative, Certified Agent |
 | Role | Seller | `https://agentnet.example/vocab#Seller` | Can sell services | Member Organisation, Legal Representative, Certified Agent |
-| Attribute | Autonomy-Assist | `https://agentnet.example/vocab#Autonomy-Assist` | The agent proposes, every action is confirmed by the principal | Certified Agent |
-| Attribute | Autonomy-Bounded | `https://agentnet.example/vocab#Autonomy-Bounded` | The agent acts alone within its mandate and spending limit | Certified Agent |
 | Attribute | Jurisdiction-EU | `https://agentnet.example/vocab#Jurisdiction-EU` | The party operates under EU law | All except Anonymous Agent |
 | Permission | Discover | `https://agentnet.example/vocab#Discover` | Can query the catalogue and the member endpoints | All except Anonymous Agent |
-| Permission | Negotiate | `https://agentnet.example/vocab#Negotiate` | Can request quotes and negotiate offers | Certified Agent, Member Organisation |
+| Permission | Negotiate | `https://agentnet.example/vocab#Negotiate` | Can request quotes and negotiate offers | Principal Person, Legal Representative, Certified Agent, Member Organisation |
 | Permission | Purchase | `https://agentnet.example/vocab#Purchase` | Can accept offers and trigger payments | Principal Person, Legal Representative, Certified Agent |
 | Permission | PublishOffer | `https://agentnet.example/vocab#PublishOffer` | Can publish offers in the catalogue | Member Organisation, Certified Agent |
+
+Since a delegating party must hold a superset of the attributes, roles and permissions it delegates, every value that an agent can receive is also assignable to the persons and organisations it acts for. The autonomy of an agent is therefore not an identity attribute (no principal could hold it) but the dedicated `autonomyLevel` claim of the AgentPartyCredential, whose values are defined in the AgentNet vocabulary:
+
+| Autonomy level | IRI | Description |
+|---|---|---|
+| Autonomy-Assist | `https://agentnet.example/vocab#Autonomy-Assist` | The agent proposes, every action is confirmed by the principal |
+| Autonomy-Bounded | `https://agentnet.example/vocab#Autonomy-Bounded` | The agent acts alone within its mandate and spending limit |
 
 ### PartyCredential specialisations
 
@@ -90,7 +97,7 @@ The core types of the [sem-trust model](../linkml/sem-trust.yaml) are reused unc
 | MembershipPartyCredential | `legalName`: String, Yes; `organizationIdentifier`: String, Yes | AgentNet Membership Office | Member Organisation | Public | Yes, only to Legal Representatives |
 | PrincipalPartyCredential | `pseudonym`: String, Yes (pairwise, the real name is never disclosed in AgentNet) | AgentNet Membership Office | Principal Person | Private | Yes, only to Certified Agents |
 | LegalRepresentativePartyCredential | `givenName`: String, Yes; `surname`: String, Yes; `mandate`: String, Yes | Member Organisation (delegation) | Legal Representative | Private | Yes, only to Certified Agents |
-| AgentPartyCredential | `mandate`: String, Yes; `spendingLimit`: Decimal, No; `currency`: String, No; `agentSoftware`: URI, Yes (link to its AgentConformanceCredential) | Principal Person, Legal Representative, Certified Agent (delegation) | Certified Agent | Private | Yes, only to Certified Agents (sub-agents) |
+| AgentPartyCredential | `mandate`: String, Yes; `spendingLimit`: Decimal, No; `currency`: String, No; `autonomyLevel`: IRI, Yes; `agentSoftware`: URI, Yes (link to its AgentConformanceCredential) | Principal Person, Legal Representative, Certified Agent (delegation) | Certified Agent | Private | Yes, only to Certified Agents (sub-agents) |
 
 ### Assertions specialisations
 
@@ -108,7 +115,7 @@ The core types of the [sem-trust model](../linkml/sem-trust.yaml) are reused unc
 | `softwareName` | String | Yes | Name of the agent software |
 | `version` | String | Yes | Released version |
 | `codeDigest` | String | Yes | Digest (SRI format) of the released artefact, matched against the runtime attestation of the agent |
-| `conformanceLevel` | String | Yes | Highest autonomy attribute the release is certified for (`Autonomy-Assist` or `Autonomy-Bounded`) |
+| `conformanceLevel` | String | Yes | Highest `autonomyLevel` the release is certified for (`Autonomy-Assist` or `Autonomy-Bounded`) |
 | `evaluationReport` | URI | No | Link to the evaluation report, with its `digestSRI` |
 
 **OfferCredential**: a new credential type representing a binding offer, issued by a Seller (Member Organisation or its Certified Agent) and used as the target of the PurchaseAuthorisation and ContractSignature assertions.
@@ -181,7 +188,7 @@ an:orderAmount
 | R4 | The holder of a PrincipalPartyCredential or LegalRepresentativePartyCredential is a Qualified Human | PrincipalPartyCredential, LegalRepresentativePartyCredential | TrustScope.hasScopePolicy | AgentNet Membership Office, delegating Member Organisations (`issue`, `delegate`) | `https://trust.agentnet.example/policy/r4` |
 | R5 | Anonymous Agents can only read the public catalogue | TrustedDigitalIdentity | TrustScope.hasScopePolicy | AgentNet Catalogue, Member service endpoints (`present`) | `https://trust.agentnet.example/policy/r5` |
 | R6 | Only parties with the Seller role and the PublishOffer permission can publish offers | OfferCredential | TrustScope.hasScopePolicy | AgentNet Catalogue (`present`) | `https://trust.agentnet.example/policy/r6` |
-| R7 | An AgentPartyCredential with the Autonomy-Bounded attribute requires a software certified for it | AgentPartyCredential | TrustScope.hasScopePolicy | All Verifiers (`present`) | `https://trust.agentnet.example/policy/r7` |
+| R7 | An AgentPartyCredential with `autonomyLevel` Autonomy-Bounded requires a software certified for it | AgentPartyCredential | TrustScope.hasScopePolicy | All Verifiers (`present`) | `https://trust.agentnet.example/policy/r7` |
 
 Rule R1 expressed in ODRL:
 ```json
@@ -262,9 +269,9 @@ In AgentNet, `obtainConsent` is fulfilled by presenting a PurchaseAuthorisation 
 | Delegation allowed | Yes |
 | Delegatable specialisations | MembershipPartyCredential (to Legal Representatives), PrincipalPartyCredential and LegalRepresentativePartyCredential (to Certified Agents), AgentPartyCredential (to Certified Agents, i.e. sub-agents) |
 | Maximum chain length | 3: Member Organisation → Legal Representative → Certified Agent → sub-agent, or Principal Person → Certified Agent → sub-agent |
-| Additional constraints | The first delegation to an agent is issued by a Human (R1); a child AgentPartyCredential cannot extend the `mandate`, raise the `spendingLimit`, or add the Autonomy-Bounded attribute when its parent has Autonomy-Assist; an AgentPartyCredential is valid for at most 30 days and never beyond its parent |
+| Additional constraints | The first delegation to an agent is issued by a Human (R1); a child AgentPartyCredential cannot extend the `mandate`, raise the `spendingLimit`, or raise the `autonomyLevel` of its parent; an AgentPartyCredential is valid for at most 30 days and never beyond its parent |
 
-Example: Alice (Principal Person) asks her travel agent to organise a trip. From her wallet she issues an AgentPartyCredential to the travel agent with the Buyer role, the Discover, Negotiate and Purchase permissions, the Autonomy-Bounded attribute, a `mandate` "travel services for the trip of 2027-03" and a `spendingLimit` of 2000 EUR. The travel agent sub-delegates to a specialised hotel-booking agent a credential with the same mandate and a `spendingLimit` of 800 EUR. A 650 EUR hotel offer can be purchased by the hotel agent only after Alice issues a PurchaseAuthorisation on it (R3), while a 120 EUR train ticket is purchased by the travel agent autonomously.
+Example: Alice (Principal Person) asks her travel agent to organise a trip. From her wallet she issues an AgentPartyCredential to the travel agent with the Buyer role, the Discover, Negotiate and Purchase permissions, `autonomyLevel` Autonomy-Bounded, a `mandate` "travel services for the trip of 2027-03" and a `spendingLimit` of 2000 EUR. The travel agent sub-delegates to a specialised hotel-booking agent a credential with the same mandate and a `spendingLimit` of 800 EUR. A 650 EUR hotel offer can be purchased by the hotel agent only after Alice issues a PurchaseAuthorisation on it (R3), while a 120 EUR train ticket is purchased by the travel agent autonomously.
 
 ### Verification Procedure
 The [default procedure](ssi-trust-architecture.MD#verification-procedure) applies, with these additions:

@@ -243,14 +243,14 @@ The **How** section describes the **Rules** and **Constraints** that the Trust S
 | `issue` | Action | Issuing a credential of the target type, evaluated by the issuers |
 | `delegate` | Action | Issuing a child PartyCredential from the target credential (a kind of `issue`) |
 | `present` | Action | Presenting a credential of the target type, evaluated by the Verifiers |
-| `holderController` / `issuerController` | Left operand | The `controller` of the TrustedDigitalIdentity of the holder / issuer (`Anonymous`, `Human`, `Machine`) |
-| `holderTrustLevel` / `issuerTrustLevel` | Left operand | The `level` of the TrustedDigitalIdentity of the holder / issuer (`Scoped`, `Standard`, `Qualified`) |
-| `holderIdentityProvider` | Left operand | The Trusted Identity Provider that issued the TrustedDigitalIdentity of the holder |
+| `holderIdentityController` / `issuerController` | Left operand | The `controller` of the TrustedDigitalIdentity referenced by `holderIdentity` / of the issuer (`Anonymous`, `Human`, `Machine`) |
+| `holderIdentityTrustLevel` / `issuerTrustLevel` | Left operand | The `level` of the TrustedDigitalIdentity referenced by `holderIdentity` / of the issuer (`Scoped`, `Standard`, `Qualified`) |
+| `holderIdentityProvider` | Left operand | The Trusted Identity Provider that issued the TrustedDigitalIdentity referenced by `holderIdentity` |
 | `identityAttributes` / `identityRoles` / `identityPermissions` | Left operand | The values of the PartyCredential in the evaluation context (IRIs of the Scope vocabulary) |
 | `delegationDepth` | Left operand | The number of `parentPartyCredential` links (0 = not delegated) |
 | `assertionType` | Left operand | The `assertionType` of the Assertion in the evaluation context |
 
-A policy is always evaluated on one credential, whose type is the policy `target`: the *holder* is its `holder` (or the `humanIdentity` for an Assertion), and the identity values are those of the PartyCredential itself or, for an Assertion, of the PartyCredential presented together with it by its issuer. The terms can be used without prefix by adding the [profile JSON-LD context](../odrl/sem-trust-odrl-context.jsonld) (`https://w3id.org/sem-trust/v1/odrl-context.jsonld`) after the ODRL one.
+A policy is always evaluated on one credential, whose type is the policy `target`: the *holder* is identified by its `holderIdentity` (or by the `humanIdentity` for an Assertion), and the identity values are those of the PartyCredential itself or, for an Assertion, of the PartyCredential presented together with it by its issuer. The terms can be used without prefix by adding the [profile JSON-LD context](../odrl/sem-trust-odrl-context.jsonld) (`https://w3id.org/sem-trust/v1/odrl-context.jsonld`) after the ODRL one.
 
 For example, the rule "The holder of a PartyCredential must be a human" becomes:
 ```json
@@ -268,7 +268,7 @@ For example, the rule "The holder of a PartyCredential must be a human" becomes:
       "action": "issue",
       "constraint": [
         {
-          "leftOperand": "holderController",
+          "leftOperand": "holderIdentityController",
           "operator": "eq",
           "rightOperand": "Human"
         }
@@ -301,7 +301,7 @@ Wherever a rule is published, its **action** states who enforces it: rules on `i
 **Required content**
 - Whether delegation is allowed, and for which PartyCredential specialisations, **MUST** be stated.
 - The maximum length of a delegation chain **SHOULD** be stated.
-- The general delegation rules of the model always apply: the parent credential has `delegatable` set to `true`, it is a superset of the `identityAttributes`, `identityRoles` and `identityPermissions` of the child, and its `holder` matches the `issuer` of the child.
+- The general delegation rules of the model always apply: the parent credential has `delegatable` set to `true`, it is a superset of the `identityAttributes`, `identityRoles` and `identityPermissions` of the child, and its `holderIdentity` matches the `issuer` of the child.
 
 **Template**
 
@@ -319,7 +319,7 @@ Wherever a rule is published, its **action** states who enforces it: rules on `i
 2. Resolve the issuer's **TrustedDigitalIdentity** credential, check that the `publicKeyDigest` matches the signing key (Strongly Bound), and that it was issued by one of the `trustedIdentityProviders` of the TrustScope, checking that provider's trusted list (`kind` / `endpoint`).
 3. Check that the issuer is entitled to issue the credential, and that the TrustScope is signed by the Trust Scope Owner whose key is the pinned [Trust Anchor](#trust-scope-owner):
    - for a PartyCredential without `parentPartyCredential`, the issuer is one of the `trustedIssuers` of the TrustScope;
-   - for a delegated PartyCredential, the issuer is the `holder` of the parent credential (see step 6);
+   - for a delegated PartyCredential, the issuer is the holder identified by the `holderIdentity` of the parent credential (see step 6);
    - for an Assertion, the `humanIdentity` of the issuer has `controller` **Human**, and the issuer holds a valid PartyCredential of the Scope (verified with this same procedure) satisfying the applicable rules.
 4. Validate the credential against the Scope [schemas](#vocabularies-and-schemas).
 5. Evaluate the `hasScopePolicy` of the TrustScope and the `hasPolicy` of the credential.

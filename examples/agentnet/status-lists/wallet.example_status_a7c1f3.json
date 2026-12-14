@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2"
+  ],
+  "id": "https://wallet.example/status/a7c1f3",
+  "type": [
+    "VerifiableCredential",
+    "BitstringStatusListCredential"
+  ],
+  "issuer": "did:key:zDnaeWqgLHGczBiyks7ULtociKHC8srMPS6pMxLvamPFNKnwd",
+  "validFrom": "2026-12-11T09:00:00Z",
+  "credentialSubject": {
+    "id": "https://wallet.example/status/a7c1f3#list",
+    "type": "BitstringStatusList",
+    "statusPurpose": "revocation",
+    "encodedList": "uH4sIAAAAAAACA-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA"
+  }
+}

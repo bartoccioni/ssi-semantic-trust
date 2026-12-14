@@ -45,7 +45,7 @@ The `List` is like a summary that contains all the above-mentioned topics and ca
   - [**Trust Relations**](./topics/ssi-trust-architecture.MD#trust-relations) (optional)
   - [**Security Considerations**](./topics/ssi-trust-architecture.MD#security-considerations)
   - [Example: Organisation Trust Architecture Document](./topics/tad-example-organisation.MD)
-  - [Example: AI Agentic Ecosystem Trust Architecture Document](./topics/tad-example-agentic-ecosystem.MD)
+  - [Example: AI Agentic Ecosystem Trust Architecture Document](./topics/tad-example-agentic-ecosystem.MD) and its [Verifiable Credentials](./examples/agentnet/README.md)
 - [Semantic Model in action](./topics/semantic-model-in-action.MD) [WIP]
   - Trust across Anonymous Cryptographic Identities (e.g. AI Agents, Applications, Services)
   - Delegation chain, how to act "on behalf of"
