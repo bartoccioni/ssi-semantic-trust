@@ -1,0 +1,161 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2"
+  ],
+  "id": "urn:uuid:cbf02b63-cb72-51ad-a6a8-cb560b294a41",
+  "type": [
+    "VerifiablePresentation"
+  ],
+  "holder": "did:key:zDnaei4aKf8bdRTU4TQoYdvDyoLBHyH3Dj1tzBEkmZzPzrkwk",
+  "verifiableCredential": [
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.taskmesh.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "ActionRequestCredential"
+      ],
+      "id": "urn:uuid:df56939e-2127-5f06-98ad-42b76826de47",
+      "issuer": "did:key:zDnaei4aKf8bdRTU4TQoYdvDyoLBHyH3Dj1tzBEkmZzPzrkwk",
+      "validFrom": "2026-12-17T10:30:00Z",
+      "validUntil": "2026-12-17T10:45:00Z",
+      "credentialSubject": {
+        "id": "urn:uuid:b6830072-7066-5b18-9a21-84b15170096a",
+        "type": "ActionRequest",
+        "requestedPermission": "https://taskmesh.example/vocab#Pay",
+        "delegation": "urn:uuid:c917ef4e-0875-5f07-8f44-513ffe12f083",
+        "description": "Pay a 30 EUR deposit to Smile Dental for the appointment of 2027-01-12 at 09:30",
+        "service": "https://pay.taskmesh.example",
+        "amount": 30,
+        "currency": "EUR",
+        "recipient": "https://smile-dental.example"
+      },
+      "relatedResource": [
+        {
+          "id": "urn:uuid:c917ef4e-0875-5f07-8f44-513ffe12f083",
+          "digestSRI": "sha384-ds5oFCzQe4Uaklv0p2BFWdQ+OX7rbC+/ldbM79wfbXwinMB9Zxak549h07ehNei3"
+        }
+      ]
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.taskmesh.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "PartyCredential",
+        "AgentPartyCredential"
+      ],
+      "id": "urn:uuid:c917ef4e-0875-5f07-8f44-513ffe12f083",
+      "issuer": "did:key:zDnaeTGhPpucNgR8XkqgHZKTguP8kG3P1LWtb2CDZgLztGbFo",
+      "validFrom": "2026-12-17T10:00:00Z",
+      "validUntil": "2026-12-17T14:00:00Z",
+      "credentialSubject": {
+        "id": "did:key:zDnaei4aKf8bdRTU4TQoYdvDyoLBHyH3Dj1tzBEkmZzPzrkwk",
+        "type": "Party",
+        "holderIdentity": "https://trust.taskmesh.example/idp/tdi/assistant-agent",
+        "trustScope": "https://trust.taskmesh.example/trust-scope",
+        "identityRoles": [
+          "https://taskmesh.example/vocab#Member"
+        ],
+        "identityPermissions": [
+          "https://taskmesh.example/vocab#ReadData",
+          "https://taskmesh.example/vocab#WriteData",
+          "https://taskmesh.example/vocab#Pay"
+        ],
+        "identityAttributes": [
+          "https://taskmesh.example/vocab#Adult"
+        ],
+        "delegatable": false,
+        "parentPartyCredential": "urn:uuid:d0c2ca7f-d14d-5111-80ae-eb801b066f40",
+        "parentPartyCredentialDigest": "sha384-9GU31JsZsilm6gcORV5rRF8dhAN158dWTkgxp7a5uS4Te9HR6s8n8h1rvWXcbJF3",
+        "operator": "tm-u-8813d406421e",
+        "agentSoftware": "Example Assistant 1.4.0",
+        "task": "Book a dentist appointment in January 2027",
+        "spendingLimit": 100,
+        "currency": "EUR"
+      },
+      "credentialStatus": {
+        "id": "https://wallet.example/status/c2b9e4#0",
+        "type": "BitstringStatusListEntry",
+        "statusPurpose": "revocation",
+        "statusListIndex": "0",
+        "statusListCredential": "https://wallet.example/status/c2b9e4"
+      }
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.taskmesh.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "PartyCredential",
+        "UserPartyCredential"
+      ],
+      "id": "urn:uuid:d0c2ca7f-d14d-5111-80ae-eb801b066f40",
+      "issuer": "did:web:trust.taskmesh.example:registry",
+      "validFrom": "2026-12-17T09:00:00Z",
+      "validUntil": "2027-12-17T09:00:00Z",
+      "credentialSubject": {
+        "id": "did:key:zDnaeTGhPpucNgR8XkqgHZKTguP8kG3P1LWtb2CDZgLztGbFo",
+        "type": "Party",
+        "holderIdentity": "urn:uuid:67afab5c-b4f3-5bc6-94e9-daaa493cce02",
+        "trustScope": "https://trust.taskmesh.example/trust-scope",
+        "identityRoles": [
+          "https://taskmesh.example/vocab#Member"
+        ],
+        "identityPermissions": [
+          "https://taskmesh.example/vocab#Discover",
+          "https://taskmesh.example/vocab#ReadData",
+          "https://taskmesh.example/vocab#WriteData",
+          "https://taskmesh.example/vocab#ShareData",
+          "https://taskmesh.example/vocab#Pay",
+          "https://taskmesh.example/vocab#ManageAccount"
+        ],
+        "identityAttributes": [
+          "https://taskmesh.example/vocab#Adult"
+        ],
+        "delegatable": true,
+        "accountId": "tm-u-8813d406421e",
+        "displayName": "Carla"
+      },
+      "credentialStatus": {
+        "id": "https://trust.taskmesh.example/registry/status/1#0",
+        "type": "BitstringStatusListEntry",
+        "statusPurpose": "revocation",
+        "statusListIndex": "0",
+        "statusListCredential": "https://trust.taskmesh.example/registry/status/1"
+      }
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/sem-trust/v1/context.jsonld",
+        "https://trust.taskmesh.example/context.jsonld"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "TrustedDigitalIdentityCredential"
+      ],
+      "id": "urn:uuid:67afab5c-b4f3-5bc6-94e9-daaa493cce02",
+      "issuer": "did:web:trust.taskmesh.example:idp",
+      "validFrom": "2026-12-17T09:00:00Z",
+      "validUntil": "2027-12-17T09:00:00Z",
+      "credentialSubject": {
+        "id": "did:key:zDnaeTGhPpucNgR8XkqgHZKTguP8kG3P1LWtb2CDZgLztGbFo",
+        "type": "TrustedDigitalIdentity",
+        "publicKeyId": "did:key:zDnaeTGhPpucNgR8XkqgHZKTguP8kG3P1LWtb2CDZgLztGbFo#zDnaeTGhPpucNgR8XkqgHZKTguP8kG3P1LWtb2CDZgLztGbFo",
+        "publicKeyDigest": "sha384-i933TfRSwT9CIvItXx23fdHU/5N2nKsi/dwxsOBFuDYCBqSuE2MdmWjzyNea3PVT",
+        "controller": "Human",
+        "level": "Standard"
+      }
+    }
+  ]
+}

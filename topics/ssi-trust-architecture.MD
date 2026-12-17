@@ -75,9 +75,10 @@ A TAD is written by filling in, in the order below, every section of this guidel
 
 A section that does not apply to the Trust Scope is kept and filled in with "Not applicable" and the reason, so that a reader can tell an omission from a deliberate choice.
 
-Two complete examples, written for fictional Scopes, are available:
+Three complete examples, written for fictional Scopes, are available:
 - [Organisation example](tad-example-organisation.MD): employees, contractors and internal services of a company;
-- [AI Agentic Ecosystem example](tad-example-agentic-ecosystem.MD): AI agents acting on behalf of persons and organisations, with delegation chains, human-in-the-loop authorisations and a federation with another ecosystem.
+- [AI Agentic Ecosystem example](tad-example-agentic-ecosystem.MD): AI agents acting on behalf of persons and organisations, with delegation chains, human-in-the-loop authorisations and a federation with another ecosystem;
+- [Least-privilege AI Agents example](tad-example-delegated-agents.MD): a minimal ecosystem with one Trusted Identity Provider, one Semantic Identity Provider, human users and AI agents with minimal permissions, to whom users delegate a subset of their own permissions when needed.
 
 ## Scope
 **Purpose**: identify the Trust Scope and its governance, as described in [The Scope - all layers together](digital-identities.MD#the-scope---all-layers-together).

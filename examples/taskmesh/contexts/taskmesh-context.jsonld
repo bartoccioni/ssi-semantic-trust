@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "tm": "https://taskmesh.example/vocab#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+    "UserPartyCredential": "tm:UserPartyCredential",
+    "AgentPartyCredential": "tm:AgentPartyCredential",
+    "ActionRequestCredential": "tm:ActionRequestCredential",
+    "ActionRequest": "tm:ActionRequest",
+    "ActionApproval": "tm:ActionApproval",
+    "AgentTermsAcknowledgement": "tm:AgentTermsAcknowledgement",
+    "AgentTerms": "tm:AgentTerms",
+
+    "accountId": "tm:accountId",
+    "displayName": "tm:displayName",
+    "operator": "tm:operator",
+    "agentSoftware": "tm:agentSoftware",
+    "task": "tm:task",
+    "spendingLimit": { "@id": "tm:spendingLimit", "@type": "xsd:decimal" },
+    "currency": "tm:currency",
+
+    "requestedPermission": { "@id": "tm:requestedPermission", "@type": "@id" },
+    "delegation": { "@id": "tm:delegation", "@type": "@id" },
+    "service": { "@id": "tm:service", "@type": "@id" },
+    "amount": { "@id": "tm:amount", "@type": "xsd:decimal" },
+    "recipient": { "@id": "tm:recipient", "@type": "@id" }
+  }
+}
